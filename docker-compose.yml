@@ -1,0 +1,14 @@
+services:
+  shikayatsetu:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: shikayatsetu
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "${PORT:-3000}"
+      SARVAM_API_KEY: "${SARVAM_API_KEY:-}"
+      OPENAI_API_KEY: "${OPENAI_API_KEY:-}"
+      INSURANCE_OMBUDSMAN_CEILING: "${INSURANCE_OMBUDSMAN_CEILING:-5000000}"
+    restart: unless-stopped
