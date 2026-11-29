@@ -109,7 +109,8 @@ def detect_repo_url() -> Dict[str, Any]:
             text=True,
         ).strip()
         if url:
-            return {"url": url, "is_placeholder": False}
+            clean = url[:-4] if url.endswith(".git") else url
+            return {"url": clean, "clean_url": clean, "is_placeholder": False}
     except Exception:
         pass
     return {
