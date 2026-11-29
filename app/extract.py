@@ -212,13 +212,55 @@ def subtract_years(ref: date, years: int) -> date:
     return date(target_year, ref.month, min(ref.day, max_day))
 
 
+def _mask_dates_for_number_extraction(text: str) -> str:
+    """Replace explicit dates and relative time-ago phrases with placeholders so date digits aren't parsed as amounts."""
+    masked = text
+    # Mask YYYY-MM-DD and DD/MM/YYYY
+    masked = re.sub(r"\b(?:20\d{2}|19\d{2})[-/.](?:0?[1-9]|1[0-2])[-/.](?:0?[1-9]|[12]\d|3[01])\b", " [DATE] ", masked)
+    masked = re.sub(r"\b(?:0?[1-9]|[12]\d|3[01])[/-](?:0?[1-9]|1[0-2])[/-](?:20\d{2}|19\d{2})\b", " [DATE] ", masked)
+
+    month_pattern = "|".join(re.escape(k) for k in sorted(MONTH_MAP.keys(), key=len, reverse=True))
+    masked = re.sub(
+        rf"\b(?:0?[1-9]|[12]\d|3[01])(?:st|nd|rd|th)?\s+(?:{month_pattern})(?:[,\s]+(?:20\d{{2}}|19\d{{2}}))?\b",
+        " [DATE] ",
+        masked,
+        flags=re.IGNORECASE,
+    )
+    masked = re.sub(
+        rf"\b(?:{month_pattern})\s+(?:20\d{{2}}|19\d{{2}})\b",
+        " [DATE] ",
+        masked,
+        flags=re.IGNORECASE,
+    )
+
+    # Mask "<number> din/days/mahine/months/saal/years/hafte/weeks"
+    rel_unit_pattern = (
+        r"(?:din|days|day|दिन|hafte|hafta|weeks|week|हफ्ते|"
+        r"mahine|mahina|months|month|महीने|महीना|"
+        r"saal|sal|years|year|साल|वर्ष)"
+    )
+    num_tokens_all = (
+        list(SPECIAL_FRACTIONS.keys())
+        + list(HALF_PREFIXES)
+        + sorted(UNIT_WORDS.keys(), key=len, reverse=True)
+    )
+    num_word_regex = "|".join(re.escape(w) for w in num_tokens_all)
+    masked = re.sub(
+        rf"(?:\d+(?:\.\d+)?|(?:{num_word_regex})(?:\s+(?:{num_word_regex}))?)\s+{rel_unit_pattern}\b",
+        " [TIME] ",
+        masked,
+        flags=re.IGNORECASE,
+    )
+    return masked
+
+
 def _tokenize_for_numbers(text: str) -> List[str]:
     """Tokenize lowercased text for Indian number parsing."""
-    cleaned = text.lower()
+    cleaned = _mask_dates_for_number_extraction(text.lower())
     # Separate attached 'k' suffix like 65k -> 65 k
     cleaned = re.sub(r"(\d+(?:\.\d+)?)\s*k\b", r"\1 k", cleaned)
     # Strip currency symbols and commas inside digits
-    cleaned = re.sub(r"(?:₹|rs\.?|inr|rupees|रुपये|रुपए)\s*", " ", cleaned)
+    cleaned = re.sub(r"(?:₹|rs\.?|inr|rupees|rupaye|rupye|रुपये|रुपए)\b\.?\s*", " ", cleaned)
     cleaned = re.sub(r"(\d),(\d)", r"\1\2", cleaned)
     cleaned = re.sub(r"(\d),(\d)", r"\1\2", cleaned)
     tokens = re.findall(r"\d+(?:\.\d+)?|[^\s,.;:!?()\[\]\"'/\\]+", cleaned)
@@ -781,9 +823,9 @@ def detect_prior_complaint_and_reply(text: str) -> Tuple[Optional[bool], Optiona
         r"\bseedha\s+yahan\b|सीधे\s+यहाँ|शिकायत\s+नहीं\s+की",
     ]
     pos_patterns = [
-        r"\b(?:already\s+complained|complained\s+to|written\s+to|wrote\s+to|filed\s+a\s+complaint\s+with|sent\s+a\s+complaint|registered\s+a\s+complaint)\b",
+        r"\b(?:already\s+complained|complained\s+to|written\s+to|wrote\s+to|filed\s+a\s+complaint\s+with|sent\s+a\s+complaint|sent\s+a\s+written\s+complaint|registered\s+a\s+complaint)\b",
         r"\b(?:insurer|bank|company|customer\s+care)\s+(?:already\s+written\s+to|ko\s+likha|ko\s+complaint|को\s+लिखा|में\s+शिकायत)\b",
-        r"\b(?:complaint|shikayat|शिकायत|mail|email|letter)\s+(?:kar\s+di|kar\s+diya|ki\s+thi|kiya\s+tha|bheja\s+tha|likha\s+tha|कर\s+दी|की\s+थी|भेजा\s+था)\b",
+        r"(?<!nahi\s)(?<!nahin\s)(?<!नहीं\s)\b(?:likhit\s+)?(?:complaint|shikayat|शिकायत|mail|email|letter)\s+(?:kar\s+di|kar\s+diya|ki\s+thi|kiya\s+tha|ki\b|kiya\b|bheja\s+tha|bheji\s+thi|likha\s+tha|कर\s+दी|की\s+थी|की\b|भेजा\s+था)",
         r"\bmaine\s+.*?\b(?:likha\s+tha|complaint\s+ki|shikayat\s+ki)\b",
     ]
 
