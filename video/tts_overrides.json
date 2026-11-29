@@ -1,0 +1,21 @@
+{
+  "description": "Devanagari transliteration overrides for Roman Hinglish utterances so hi-IN neural TTS pronounces every word naturally while the app receives the exact Roman/English sample strings.",
+  "user_utterances": {
+    "bank_blocked": {
+      "app_transcript": "Mere SBI account se kal 25 hazaar rupaye UPI se kat gaye, maine abhi tak bank mein koi complaint nahi ki hai.",
+      "tts_text": "मेरे एस बी आई अकाउंट से कल पच्चीस हज़ार रुपये यू पी आई से कट गए, मैंने अभी तक बैंक में कोई कंप्लेंट नहीं की है।"
+    },
+    "consumer_wrong_forum": {
+      "app_transcript": "Maine Voltas ka AC 62 hazaar... nahi nahi, 65 hazaar mein pichle mahine kharida tha, woh kharab nikla aur mujhe 60 lakh compensation ke liye State Commission jaana hai.",
+      "tts_text": "मैंने वोल्टास का एसी बासठ हज़ार... नहीं नहीं, पैंसठ हज़ार में पिछले महीने खरीदा था, वो खराब निकला और मुझे साठ लाख कंपनसेशन के लिए स्टेट कमीशन जाना है।"
+    },
+    "consumer_followup_haan": {
+      "app_transcript": "Haan",
+      "tts_text": "हाँ, सही है।"
+    },
+    "insurance_ready": {
+      "app_transcript": "Star Health rejected my mediclaim of 5 lakh rupees. I already sent a written complaint to the insurer 45 days ago and they rejected my representation. No court case is pending.",
+      "tts_text": "Star Health rejected my mediclaim of five lakh rupees. I already sent a written complaint to the insurer forty-five days ago and they rejected my representation. No court case is pending."
+    }
+  }
+}

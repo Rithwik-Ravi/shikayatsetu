@@ -15,6 +15,24 @@ htmlcov/
 dist/
 build/
 *.egg-info/
-.DS_Store
+*.DS_Store
 Thumbs.db
 *.log
+
+# Video pipeline generated binaries, raw recordings, audio & node_modules
+video/node_modules/
+video/audio/
+video/raw/
+video/tmp/
+video/frames/
+video/contact_sheet/
+video/out/*.mp4
+video/out/*.webm
+video/out/*.wav
+video/out/*.mp3
+video/out/*.aac
+video/out/*.PNG
+video/out/thumbnail.png
+!video/out/youtube.txt
+!video/out/shikayatsetu_demo.srt
+

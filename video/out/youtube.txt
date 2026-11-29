@@ -1,0 +1,34 @@
+TITLE:
+ShikayatSetu (शिकायत सेतु) — Voice-First Deterministic Complaint Pre-Flight for India (YC-Style Demo)
+
+DESCRIPTION:
+In India, you can be completely right about an unauthorised bank debit, a rejected health insurance claim, or a defective purchase — and still lose your complaint because you filed in the wrong forum, skipped a mandatory Step-1 grievance letter, or missed a statutory limitation deadline.
+
+ShikayatSetu checks your complaint before you file it. You just talk in Hindi, English, or Hinglish.
+
+Non-negotiable principle: The AI never decides anything. Every verdict comes from pure deterministic Python code evaluating verified statutory rules in `rules/rules.yaml` (Consumer Protection Act 2019, 2021 Pecuniary Jurisdiction Rules, RBI Integrated Ombudsman Scheme, and Insurance Ombudsman Rules 2017). It handles mid-sentence Hinglish self-corrections ("62 hazaar... nahi nahi, 65 hazaar"), asks at most one short spoken follow-up question per missing fact, reads back high-stakes fields in words ("sixty-five thousand rupees"), and generates the ready-to-file PDF/HTML statutory document pack.
+
+Repository URL (Placeholder until git remote is pushed):
+https://github.com/Rithwik-Ravi/shikayatsetu
+
+Run locally in 60 seconds (no API keys and no .env file required):
+  git clone https://github.com/Rithwik-Ravi/shikayatsetu.git
+  cd shikayatsetu
+  docker compose up --build
+  # Open http://localhost:3000
+
+CHAPTERS / TIMESTAMPS:
+00:00 Hook — Why Valid Complaints Fail in India
+00:09 Product Reveal — ShikayatSetu Voice Pre-Flight
+00:18 Case 1 (Bank UPI Debit) — BLOCKED under RBI-PRE-01 & Step-1 Grievance Letter
+00:50 Case 2 (Consumer AC Refund) — Hinglish Self-Correction, WRONG FORUM (CPA-JUR-01) & Spoken Read-Back
+01:32 Case 3 (Insurance Claim) — READY for the Insurance Ombudsman
+02:03 Trust & Proof — Rules as Data (`rules/rules.yaml`) & Held-Out Eval (14/15 Test, 29/30 Overall)
+02:15 One Command, No Keys — Offline Deterministic Local Mode
+02:27 Who It's For, Field Pilots (CSCs & Legal-Aid Clinics) & Call to Action
+
+DISCLAIMER:
+Guidance only, not legal advice. Synthetic voice input is used in this recording for repeatable demonstration; live microphone speech recognition works directly in Chrome.
+
+TAGS:
+ShikayatSetu, Voice AI India, Hinglish NLP, Consumer Protection Act 2019, RBI Ombudsman, Insurance Ombudsman, FastAPI, Deterministic Rules Engine, LegalTech India, Common Service Centres, Scaler Wispr Flow Hackathon

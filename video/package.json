@@ -1,0 +1,13 @@
+{
+  "name": "shikayatsetu-demo-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Automated YC-style 1080p demo video pipeline for ShikayatSetu",
+  "dependencies": {
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/noto-sans-devanagari": "^5.1.0",
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "playwright-core": "^1.65.1"
+  }
+}

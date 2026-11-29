@@ -1,0 +1,86 @@
+1
+00:00:00,350 --> 00:00:09,087
+In India, you can be completely right, and still lose your
+complaint — because you filed in the wrong place, or skipped one step.
+
+2
+00:00:09,835 --> 00:00:17,471
+ShikayatSetu checks your complaint
+before you file it. You just talk.
+
+3
+00:00:18,218 --> 00:00:24,704
+First, a bank case. Money was debited.
+The user never complained to the bank.
+
+4
+00:00:25,254 --> 00:00:32,884
+User (Hinglish): "Mere SBI account se kal 25 hazaar rupaye UPI
+se kat gaye, maine abhi tak bank mein koi complaint nahi ki hai."
+
+5
+00:00:33,434 --> 00:00:41,693
+App Verdict (RBI-PRE-01): BLOCKED — Send Step-1
+written grievance letter to the bank first.
+
+6
+00:00:42,243 --> 00:00:49,655
+A chatbot would let them file. ShikayatSetu blocks
+it, cites the rule, and drafts the first letter instead.
+
+7
+00:00:50,403 --> 00:00:57,973
+Now a messy, real sentence. He corrects himself
+mid-sentence, and wants the State Commission for sixty lakh.
+
+8
+00:00:58,523 --> 00:01:09,644
+User: "Maine Voltas ka AC 62 hazaar... nahi nahi, 65 hazaar mein
+pichle mahine kharida... 60 lakh ke liye State Commission jaana hai."
+
+9
+00:01:10,194 --> 00:01:20,601
+But the forum depends on what he paid, not what he claims. ShikayatSetu
+catches it, asks one question, reads the amount back, and exports the draft.
+
+10
+00:01:21,151 --> 00:01:30,093
+App Read-Back: "Kripya mukhya jaankari confirm karein —
+Amount: sixty-five thousand rupees; Party: Voltas Limited."
+
+11
+00:01:30,643 --> 00:01:31,519
+User Confirmation: "Haan!"
+
+12
+00:01:32,267 --> 00:01:34,867
+And when everything is in order, it says so.
+
+13
+00:01:35,417 --> 00:01:48,012
+User: "Star Health rejected my mediclaim of 5 lakh
+rupees. I already sent a written complaint 45 days ago..."
+
+14
+00:01:48,562 --> 00:01:55,566
+App Verdict: READY TO FILE — Insurance
+Ombudsman (confirming five lakh rupees).
+
+15
+00:01:56,116 --> 00:02:02,784
+Here, a rejected health claim,
+ready for the Insurance Ombudsman.
+
+16
+00:02:03,532 --> 00:02:14,924
+The AI never decides. Every verdict comes from a rules file with its
+source, and every case is tested: 14 of 15 correct on held-out test cases.
+
+17
+00:02:15,672 --> 00:02:26,174
+One command. No keys. It even runs offline.
+
+18
+00:02:26,922 --> 00:02:36,454
+Built for people who talk before they type. We start with Common
+Service Centres and legal-aid clinics. Try it: the link is below.
