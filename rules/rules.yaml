@@ -1,0 +1,63 @@
+rules:
+  - id: CPA-LIM-01
+    domain: consumer
+    text: "Under Section 69 of the Consumer Protection Act, 2019, a consumer complaint must be filed within 2 years from the date on which the cause of action arises (delays may only be condoned if sufficient cause is shown to the Commission)."
+    source_url: "https://consumeraffairs.gov.in/public/upload/files/CP%20Act%202019_1732700731.pdf"
+    verified: true
+    verified_on: "2026-11-29"
+
+  - id: CPA-JUR-01
+    domain: consumer
+    text: "Under the Consumer Protection (Jurisdiction of the District Commission, the State Commission and the National Commission) Rules, 2021, pecuniary jurisdiction is determined strictly by the value of goods or services paid as consideration (not compensation claimed): District Commission up to Rs 50 lakh; State Commission above Rs 50 lakh up to Rs 2 crore; National Commission above Rs 2 crore."
+    source_url: "https://consumeraffairs.gov.in/public/upload/files/232278_1732705181.pdf"
+    verified: true
+    verified_on: "2026-11-29"
+
+  - id: RBI-PRE-01
+    domain: bank
+    text: "Under the Reserve Bank - Integrated Ombudsman Scheme (RB-IOS), a customer must first make a written complaint to the Regulated Entity (bank/NBFC/payment issuer) and wait 30 days for a reply, or receive an unsatisfactory reply/rejection, before escalating to the RBI Ombudsman."
+    source_url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52549"
+    verified: true
+    verified_on: "2026-11-29"
+
+  - id: RBI-LIM-01
+    domain: bank
+    text: "Under the Reserve Bank - Integrated Ombudsman Scheme, 2021, a complaint to the RBI Ombudsman must be filed within 1 year of receiving the Regulated Entity's reply, or within 1 year and 30 days from the date of the written complaint if no reply was received (Note: RBI's updated RB-IOS, 2026 FAQ effective July 1, 2026 further tightens post-July 2026 filings to 90 days from timeline expiry/last communication)."
+    source_url: "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/RBIOS2021_121121.pdf"
+    verified: true
+    verified_on: "2026-11-29"
+
+  - id: RBI-COURT-01
+    domain: bank
+    text: "Under the Reserve Bank - Integrated Ombudsman Scheme, a complaint is not maintainable before the RBI Ombudsman if the same grievance is pending before, or has already been settled or dealt with on merits by, any Court, Tribunal, Arbitrator, or other judicial/quasi-judicial forum."
+    source_url: "https://www.rbi.org.in/commonperson/English/Scripts/FAQs.aspx?Id=3407"
+    verified: true
+    verified_on: "2026-11-29"
+
+  - id: INS-PRE-01
+    domain: insurance
+    text: "Under the Insurance Ombudsman Rules, 2017, a policyholder must first make a written representation/complaint to the insurer (or insurance broker) and wait 1 month (30 days) with no reply, or receive a rejection/unsatisfactory reply, before approaching the Insurance Ombudsman."
+    source_url: "https://www.cioins.co.in/Faqs"
+    verified: true
+    verified_on: "2026-11-29"
+
+  - id: INS-LIM-01
+    domain: insurance
+    text: "Under Rule 14 of the Insurance Ombudsman Rules, 2017, a complaint must be filed with the Insurance Ombudsman within 1 year from the date of the insurer's rejection/final reply, or within 1 year after the expiry of 1 month (30 days) from the written representation if the insurer failed to reply."
+    source_url: "https://www.cioins.co.in/Faqs"
+    verified: true
+    verified_on: "2026-11-29"
+
+  - id: INS-VAL-01
+    domain: insurance
+    text: "Under the Insurance Ombudsman Rules, 2017 (as updated on the official Council for Insurance Ombudsmen portal), the Insurance Ombudsman can only entertain complaints where the quantum of loss/compensation sought does not exceed Rs 50 lakh (configurable; originally Rs 30 lakh under unamended Rule 17(3)). Claims above the ceiling must be filed before the appropriate Consumer Commission."
+    source_url: "https://www.cioins.co.in/Faqs"
+    verified: true
+    verified_on: "2026-11-29"
+
+  - id: INS-COURT-01
+    domain: insurance
+    text: "Under the Insurance Ombudsman Rules, 2017, no complaint is maintainable before the Insurance Ombudsman on the same subject matter on which proceedings are pending before or disposed of by any Court, Consumer Forum/Commission, or Arbitrator."
+    source_url: "https://www.cioins.co.in/Faqs"
+    verified: true
+    verified_on: "2026-11-29"
