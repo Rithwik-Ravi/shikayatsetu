@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ShikayatSetu — Voice-First Complaint Pre-Flight for India</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">⚖️</div>
+        <div>
+          <h1 class="app-title">ShikayatSetu <span class="title-sub">शिकायत सेतु</span></h1>
+          <p class="app-tagline">Voice-First Deterministic Complaint Pre-Flight for Banking, Insurance &amp; Consumer Rights</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div id="status-badge" class="mode-badge" role="status" aria-live="polite">
+          Checking mode...
+        </div>
+        <button id="delete-all-btn" type="button" class="btn-danger" title="Clear all session facts and transcript">
+          🗑️ Delete everything
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Voice & Language Control Panel -->
+    <section class="voice-hero" aria-labelledby="voice-heading">
+      <div class="voice-controls-row">
+        <div class="lang-control">
+          <label for="lang-select" class="control-label">Speech Language (Bhasha):</label>
+          <select id="lang-select" class="lang-select">
+            <option value="hi-IN" selected>हिन्दी / Hinglish (hi-IN) — Full Extraction</option>
+            <option value="en-IN">English (en-IN) — Full Extraction</option>
+            <option value="ta-IN">தமிழ் (ta-IN) — STT/TTS Only</option>
+            <option value="te-IN">తెలుగు (te-IN) — STT/TTS Only</option>
+            <option value="mr-IN">मराठी (mr-IN) — STT/TTS Only</option>
+            <option value="bn-IN">বাংলা (bn-IN) — STT/TTS Only</option>
+          </select>
+          <p id="lang-note" class="lang-note">
+            Note: Deterministic fact extraction currently supports <strong>Hindi, English, and Hinglish</strong> (Roman &amp; Devanagari). Regional options enable browser Speech-to-Text and Text-to-Speech.
+          </p>
+        </div>
+
+        <div class="mic-stage">
+          <button id="mic-btn" type="button" class="mic-btn" aria-pressed="false" aria-label="Press to start speaking your complaint">
+            <span id="mic-icon" class="mic-icon" aria-hidden="true">🎙️</span>
+            <span id="mic-label" class="mic-label">Press to Speak</span>
+          </button>
+          <div class="tts-toggle-row">
+            <label class="tts-checkbox-label">
+              <input type="checkbox" id="tts-enabled" checked />
+              Speak replies aloud (TTS)
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div id="speech-unavailable-notice" class="browser-notice" hidden role="alert">
+        <strong>Microphone speech recognition is not supported in this browser (e.g. Firefox).</strong>
+        You can test the full voice pipeline immediately using the <em>"Try without a microphone"</em> sample buttons below or the fallback text input.
+      </div>
+
+      <!-- Live Transcript Display -->
+      <div class="transcript-box" aria-live="polite" aria-atomic="false">
+        <div class="transcript-header">
+          <span class="transcript-title">Live Spoken Transcript</span>
+          <span id="phase-pill" class="phase-pill">Phase: Intake</span>
+        </div>
+        <div id="transcript-log" class="transcript-log">
+          <p class="transcript-placeholder">Press the microphone button and speak your complaint in Hindi, English, or Hinglish — or click one of the sample buttons below.</p>
+        </div>
+      </div>
+
+      <!-- Try Without a Microphone Sample Utterance Buttons -->
+      <div class="samples-section">
+        <div class="samples-header">
+          <h2 id="voice-heading" class="samples-title">Try without a microphone (One-Click Demo Scenarios)</h2>
+          <span class="samples-hint">Sends realistic utterances through the exact deterministic extraction &amp; rules pipeline</span>
+        </div>
+        <div id="samples-grid" class="samples-grid">
+          <button type="button" class="sample-btn" data-sample-index="0">
+            <span class="sample-tag">1. Bank • No Prior Complaint</span>
+            <span class="sample-quote">"Mere SBI account se kal 25 hazaar rupaye UPI se kat gaye, maine abhi tak bank mein koi complaint nahi ki hai."</span>
+          </button>
+          <button type="button" class="sample-btn" data-sample-index="1">
+            <span class="sample-tag">2. Consumer • Self-Correction &amp; Wrong Forum</span>
+            <span class="sample-quote">"Maine Voltas ka AC 62 hazaar... nahi nahi, 65 hazaar mein pichle mahine kharida tha, woh kharab nikla aur mujhe 60 lakh compensation ke liye State Commission jaana hai."</span>
+          </button>
+          <button type="button" class="sample-btn" data-sample-index="2">
+            <span class="sample-tag">3. Insurance • Rejected &gt;30 Days Ago (Ready)</span>
+            <span class="sample-quote">"Star Health rejected my mediclaim of 5 lakh rupees. I already sent a written complaint to the insurer 45 days ago and they rejected my representation. No court case is pending."</span>
+          </button>
+          <button type="button" class="sample-btn" data-sample-index="3">
+            <span class="sample-tag">4. Consumer • Older Than 2 Years (Too Late)</span>
+            <span class="sample-quote">"Maine teen saal pehle Samsung ka fridge 45,000 mein kharida tha, tab se kharab pada hai aur company refund nahi de rahi."</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Labelled Fallback Text Input -->
+      <details class="fallback-details">
+        <summary class="fallback-summary">Keyboard fallback (if you cannot use a microphone right now)</summary>
+        <form id="fallback-form" class="fallback-form">
+          <label for="fallback-input" class="sr-only">Type complaint or answer</label>
+          <input
+            type="text"
+            id="fallback-input"
+            class="fallback-input"
+            placeholder="e.g. Haan, 40 din pehle complaint ki thi / nahi, 62 hazaar"
+          />
+          <button type="submit" id="fallback-submit" class="btn-primary">Send Utterance</button>
+        </form>
+      </details>
+    </section>
+
+    <!-- Three Pre-Flight Cards: Facts, Verdict, Next Step -->
+    <section class="cards-grid" aria-label="Pre-Flight Analysis Results">
+      <!-- Card 1: Extracted Facts -->
+      <article class="card" id="facts-card" aria-labelledby="facts-heading">
+        <div class="card-header">
+          <h2 id="facts-heading" class="card-title">1. Extracted Facts</h2>
+          <span class="card-subtitle">Deterministic slot parser + confidence</span>
+        </div>
+        <div class="card-body">
+          <div id="correction-banner" class="correction-banner" hidden></div>
+          <div id="facts-list" class="facts-list">
+            <p class="empty-card-msg">No facts extracted yet. Speak or pick a sample scenario above.</p>
+          </div>
+          <div class="voice-edit-hint">
+            💡 <strong>Edit by voice:</strong> Simply speak a correction at any time (e.g., <em>"nahi nahi, 62 hazaar"</em> or <em>"actually 45 days ago"</em>) — the last value always wins.
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: Deterministic Verdict -->
+      <article class="card" id="verdict-card" aria-labelledby="verdict-heading">
+        <div class="card-header">
+          <h2 id="verdict-heading" class="card-title">2. Statutory Verdict</h2>
+          <span class="card-subtitle">100% Rule-Engine Decided (Zero LLM)</span>
+        </div>
+        <div class="card-body">
+          <div id="verdict-badge-container" class="verdict-badge-container">
+            <div id="verdict-badge" class="verdict-badge status-neutral">
+              <span class="verdict-icon" aria-hidden="true">⏳</span>
+              <span class="verdict-text">AWAITING INPUT</span>
+            </div>
+          </div>
+
+          <div id="forum-box" class="forum-box" hidden>
+            <span class="forum-label">Right Forum:</span>
+            <strong id="forum-name" class="forum-name">—</strong>
+          </div>
+
+          <div id="earliest-date-box" class="earliest-date-box" hidden>
+            <span class="earliest-label">Earliest Escalation Date:</span>
+            <strong id="earliest-date-val">—</strong>
+          </div>
+
+          <div id="rules-list" class="rules-list">
+            <p class="empty-card-msg">Statutory rules from <code>rules/rules.yaml</code> will be cited here with verified source links.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Next Step & Document Generation -->
+      <article class="card" id="next-step-card" aria-labelledby="next-heading">
+        <div class="card-header">
+          <h2 id="next-heading" class="card-title">3. Next Step &amp; Document</h2>
+          <span class="card-subtitle">Follow-up, Read-back &amp; PDF Filing Pack</span>
+        </div>
+        <div class="card-body">
+          <!-- Spoken Follow-up Question Box -->
+          <div id="question-box" class="question-box" hidden>
+            <div class="question-tag">Spoken Follow-Up Question (≤12 words)</div>
+            <p id="next-question-text" class="next-question-text"></p>
+            <div id="quick-answer-row" class="quick-answer-row">
+              <button type="button" id="quick-yes-btn" class="btn-outline">🗣️ Say "Haan / Yes"</button>
+              <button type="button" id="quick-no-btn" class="btn-outline">🗣️ Say "Nahi / No"</button>
+            </div>
+          </div>
+
+          <!-- High-Stakes Readback Confirmation Box -->
+          <div id="readback-box" class="readback-box" hidden>
+            <div class="readback-tag">🔊 High-Stakes Read-Back Confirmation</div>
+            <p id="readback-text" class="readback-text"></p>
+            <div class="readback-actions">
+              <button type="button" id="confirm-yes-btn" class="btn-success">✅ Haan, Confirm Details</button>
+            </div>
+          </div>
+
+          <!-- Action Steps List -->
+          <ul id="next-steps-list" class="next-steps-list">
+            <li class="empty-card-msg">Speak your complaint to see your next mandatory legal step and generate your document.</li>
+          </ul>
+
+          <!-- Document Download & Print Buttons -->
+          <div id="doc-actions" class="doc-actions" hidden>
+            <button type="button" id="download-pdf-btn" class="btn-primary btn-large">
+              📄 Download Pre-Flight PDF Document
+            </button>
+            <button type="button" id="open-html-btn" class="btn-secondary">
+              🖨️ Open Printable HTML View
+            </button>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>
+      <strong>Guidance, not legal advice.</strong> Browser speech recognition may send audio to your browser vendor; this server stores nothing.
+    </p>
+  </footer>
+
+  <script src="/voice.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
