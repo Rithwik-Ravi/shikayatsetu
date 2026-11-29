@@ -8,7 +8,7 @@ ShikayatSetu checks your complaint before you file it. You just talk in Hindi, E
 
 Non-negotiable principle: The AI never decides anything. Every verdict comes from pure deterministic Python code evaluating verified statutory rules in `rules/rules.yaml` (Consumer Protection Act 2019, 2021 Pecuniary Jurisdiction Rules, RBI Integrated Ombudsman Scheme, and Insurance Ombudsman Rules 2017). It handles mid-sentence Hinglish self-corrections ("62 hazaar... nahi nahi, 65 hazaar"), asks at most one short spoken follow-up question per missing fact, reads back high-stakes fields in words ("sixty-five thousand rupees"), and generates the ready-to-file PDF/HTML statutory document pack.
 
-Repository URL (Placeholder until git remote is pushed):
+Repository URL:
 https://github.com/Rithwik-Ravi/shikayatsetu
 
 Run locally in 60 seconds (no API keys and no .env file required):
