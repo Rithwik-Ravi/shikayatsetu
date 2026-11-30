@@ -4,221 +4,683 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>ShikayatSetu — Voice-First Complaint Pre-Flight for India</title>
+  <link rel="stylesheet" href="/tokens.css" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <header class="top-header">
+  <!-- Top Navigation Header -->
+  <header class="site-header">
     <div class="header-inner">
-      <div class="brand-group">
-        <div class="brand-logo" aria-hidden="true">⚖️</div>
-        <div>
-          <h1 class="app-title">ShikayatSetu <span class="title-sub">शिकायत सेतु</span></h1>
-          <p class="app-tagline">Voice-First Deterministic Complaint Pre-Flight for Banking, Insurance &amp; Consumer Rights</p>
-        </div>
+      <div class="brand-cluster">
+        <a href="#workspace" class="wordmark-link" data-nav-target="workspace" aria-label="ShikayatSetu Home">
+          <span class="wordmark-latin">ShikayatSetu</span>
+          <span class="wordmark-divider" aria-hidden="true"></span>
+          <span class="wordmark-hi" lang="hi">शिकायत सेतु</span>
+        </a>
       </div>
-      <div class="header-actions">
-        <div id="status-badge" class="mode-badge" role="status" aria-live="polite">
-          Checking mode...
-        </div>
-        <button id="delete-all-btn" type="button" class="btn-danger" title="Clear all session facts and transcript">
-          🗑️ Delete everything
+
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-nav-target="workspace" id="nav-btn-workspace">
+          How it works
         </button>
+        <button type="button" class="nav-link" data-nav-target="rules" id="nav-btn-rules">
+          Rules and sources
+        </button>
+        <button type="button" class="nav-link" data-nav-target="why" id="nav-btn-why">
+          Why we built this
+        </button>
+      </nav>
+
+      <div class="header-controls">
+        <div class="lang-picker-wrap">
+          <label for="lang-select" class="sr-only">Speech language</label>
+          <select id="lang-select" class="lang-select" aria-label="Speech language">
+            <option value="hi-IN" selected>हिन्दी / Hinglish (hi-IN)</option>
+            <option value="en-IN">English (en-IN)</option>
+            <option value="ta-IN">தமிழ் (ta-IN) · STT/TTS</option>
+            <option value="te-IN">తెలుగు (te-IN) · STT/TTS</option>
+            <option value="mr-IN">मराठी (mr-IN) · STT/TTS</option>
+            <option value="bn-IN">বাংলা (bn-IN) · STT/TTS</option>
+          </select>
+        </div>
+        <div id="status-badge" class="status-chip" role="status" aria-live="polite" title="Cloud keys not set: running local mode">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="status-badge-text">Local mode</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <main class="main-container">
-    <!-- Voice & Language Control Panel -->
-    <section class="voice-hero" aria-labelledby="voice-heading">
-      <div class="voice-controls-row">
-        <div class="lang-control">
-          <label for="lang-select" class="control-label">Speech Language (Bhasha):</label>
-          <select id="lang-select" class="lang-select">
-            <option value="hi-IN" selected>हिन्दी / Hinglish (hi-IN) — Full Extraction</option>
-            <option value="en-IN">English (en-IN) — Full Extraction</option>
-            <option value="ta-IN">தமிழ் (ta-IN) — STT/TTS Only</option>
-            <option value="te-IN">తెలుగు (te-IN) — STT/TTS Only</option>
-            <option value="mr-IN">मराठी (mr-IN) — STT/TTS Only</option>
-            <option value="bn-IN">বাংলা (bn-IN) — STT/TTS Only</option>
-          </select>
-          <p id="lang-note" class="lang-note">
-            Note: Deterministic fact extraction currently supports <strong>Hindi, English, and Hinglish</strong> (Roman &amp; Devanagari). Regional options enable browser Speech-to-Text and Text-to-Speech.
+  <!-- Main Application Shell -->
+  <main class="page-shell">
+    <!-- ====================================================================
+         VIEW 1: HOME / WORKSPACE (Two-Column Layout)
+         ==================================================================== -->
+    <div id="view-workspace" class="view-section active" role="region" aria-label="Complaint Pre-Flight Workspace">
+      <div class="workspace-greeting">
+        <h1 class="greeting-headline">
+          Check your complaint before you <span class="serif-accent">file.</span>
+        </h1>
+        <div class="greeting-subrow">
+          <span class="chip-today">
+            <span class="chip-dot" aria-hidden="true"></span>
+            Pre-Flight Check
+          </span>
+          <span class="greeting-note">
+            Fact extraction supports Hindi, English, and Hinglish. Regional languages enable browser speech-to-text and voice readouts.
+          </span>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- WIDE MAIN COLUMN -->
+        <div class="main-column">
+          <!-- Primary Voice Intake Card -->
+          <section class="surface-card hero-intake-card" aria-labelledby="intake-headline">
+            <div class="eyebrow-row">
+              <span class="eyebrow-label">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                SPEAK FIRST. FILE RIGHT.
+              </span>
+              <label class="tts-toggle-label">
+                <input type="checkbox" id="tts-enabled" checked />
+                <span>Speak replies aloud</span>
+              </label>
+            </div>
+
+            <div class="hero-content-split">
+              <div class="hero-copy-block">
+                <h2 id="intake-headline" class="hero-headline">
+                  Tell us what <span class="serif-accent">happened.</span>
+                </h2>
+                <p class="hero-support-text">
+                  Speak naturally about a bank debit, an insurance claim, or a faulty purchase. We check the right forum, any mandatory first step, and whether you are still in time.
+                </p>
+
+                <div class="hero-action-row">
+                  <button
+                    id="mic-btn"
+                    type="button"
+                    class="btn-pill-indigo mic-cta-btn"
+                    aria-pressed="false"
+                    aria-label="Start speaking your complaint"
+                  >
+                    <svg class="icon-svg" id="mic-svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                      <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+                      <line x1="12" y1="18" x2="12" y2="22"></line>
+                      <line x1="8" y1="22" x2="16" y2="22"></line>
+                    </svg>
+                    <span id="mic-label">Start speaking</span>
+                    <span id="mic-waveform" class="mic-waveform" hidden aria-hidden="true">
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Soft Illustration Tile (Voice -> Rules -> Document) -->
+              <div class="hero-illustration-tile" aria-hidden="true">
+                <div class="illus-mic-box">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="2" width="6" height="12" rx="3"></rect>
+                    <path d="M5 10v1a7 7 0 0 0 14 0v-1"></path>
+                    <line x1="12" y1="18" x2="12" y2="22"></line>
+                  </svg>
+                </div>
+                <div class="illus-waves">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <div class="illus-doc-box">
+                  <div class="illus-doc-bar"></div>
+                  <div class="illus-doc-line w80"></div>
+                  <div class="illus-doc-line w60"></div>
+                  <div class="illus-doc-pill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div id="speech-unavailable-notice" class="inline-notice-banner" hidden role="alert">
+              <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="8" x2="12" y2="12"></line>
+                <line x1="12" y1="16" x2="12.01" y2="16"></line>
+              </svg>
+              <span>
+                Browser speech recognition is unavailable here. Use the <strong>Try an example (Try without a microphone)</strong> cards below or the keyboard input.
+              </span>
+            </div>
+
+            <!-- Live Transcript Sub-Card -->
+            <div class="transcript-panel" aria-live="polite" aria-atomic="false">
+              <div class="transcript-panel-header">
+                <span class="eyebrow-label">LIVE TRANSCRIPT</span>
+                <span id="phase-pill" class="phase-chip">Ready to listen</span>
+              </div>
+
+              <div id="transcript-log" class="transcript-log">
+                <p class="transcript-empty">
+                  Your spoken words will appear here. If you misstate an amount or date, correct yourself naturally in the same breath.
+                </p>
+              </div>
+
+              <div class="transcript-footer-row">
+                <span class="fix-by-voice-hint">
+                  <strong>Fix by voice:</strong> Say <em>"62 hazaar... nahi nahi, 65 hazaar"</em> or <em>"actually 45 days ago"</em> — the last value always wins.
+                </span>
+                <details class="keyboard-fallback-details">
+                  <summary class="keyboard-fallback-summary">Type instead</summary>
+                  <form id="fallback-form" class="fallback-form">
+                    <label for="fallback-input" class="sr-only">Type complaint or follow-up reply</label>
+                    <input
+                      type="text"
+                      id="fallback-input"
+                      class="fallback-input"
+                      placeholder="Type in Hindi, English, or Hinglish (e.g. Haan / 40 din pehle)"
+                    />
+                    <button type="submit" id="fallback-submit" class="btn-outline-sm">Send</button>
+                  </form>
+                </details>
+              </div>
+            </div>
+          </section>
+
+          <!-- Verdict Card -->
+          <section class="surface-card verdict-card" id="verdict-card" aria-labelledby="verdict-section-title" aria-live="polite">
+            <div class="card-top-row">
+              <span class="eyebrow-label">STATUTORY PRE-FLIGHT VERDICT</span>
+              <span class="deterministic-tag">Deterministic rules · Zero AI decisions</span>
+            </div>
+
+            <!-- Calm Empty State before a case is active -->
+            <div id="verdict-empty-state" class="verdict-empty-state">
+              <h3 id="verdict-section-title" class="verdict-empty-title">No case evaluated yet</h3>
+              <p class="verdict-empty-copy">
+                Once you speak or choose an example below, this card shows whether you can file right now, which forum has jurisdiction, and the exact statutory rule behind the decision.
+              </p>
+            </div>
+
+            <!-- Active Verdict State -->
+            <div id="verdict-active-state" class="verdict-active-state" hidden>
+              <div class="verdict-header-cluster">
+                <div id="verdict-badge" class="verdict-status-chip status-neutral">
+                  <span class="verdict-icon" aria-hidden="true"></span>
+                  <span class="verdict-text">Awaiting input</span>
+                </div>
+                <div id="earliest-date-box" class="earliest-date-pill" hidden>
+                  <span>Earliest escalation:</span>
+                  <strong id="earliest-date-val" class="tabular-nums">—</strong>
+                </div>
+              </div>
+
+              <div id="forum-box" class="verdict-forum-headline">
+                <span class="forum-eyebrow">Right forum or immediate step</span>
+                <p id="forum-name" class="forum-display-name">—</p>
+              </div>
+
+              <!-- Spoken Follow-up Question (when status == NEED_INFO) -->
+              <div id="question-box" class="followup-prompt-box" hidden>
+                <div class="followup-eyebrow">ONE SPOKEN QUESTION NEEDED</div>
+                <p id="next-question-text" class="followup-question-copy"></p>
+                <div id="quick-answer-row" class="quick-reply-row">
+                  <button type="button" id="quick-yes-btn" class="btn-outline-sm">Reply "Haan / Yes"</button>
+                  <button type="button" id="quick-no-btn" class="btn-outline-sm">Reply "Nahi / No"</button>
+                </div>
+              </div>
+
+              <!-- High-Stakes Read-Back Confirmation (when phase == confirm) -->
+              <div id="readback-box" class="readback-confirm-box" hidden>
+                <div class="readback-eyebrow">READ-BACK CONFIRMATION</div>
+                <p id="readback-text" class="readback-copy"></p>
+                <div class="readback-actions">
+                  <button type="button" id="confirm-yes-btn" class="btn-pill-indigo btn-sm">
+                    Confirm details (Haan)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Next Steps Guidance -->
+              <div class="verdict-steps-block">
+                <ul id="next-steps-list" class="verdict-steps-list"></ul>
+              </div>
+
+              <!-- Linked Rule ID Chips & Texts -->
+              <div class="verdict-rules-block">
+                <div class="eyebrow-label">RULES RELIED ON</div>
+                <div id="rules-list" class="rules-chip-stack"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- "Try an example" Theme-Card Row (No microphone needed) -->
+          <section class="examples-section" aria-labelledby="examples-heading">
+            <div class="examples-header-row">
+              <div>
+                <h3 id="examples-heading" class="section-subheadline">Try an example</h3>
+                <p class="section-subcopy">Try without a microphone — no microphone needed. Runs the exact same extraction and rules pipeline.</p>
+              </div>
+            </div>
+
+            <div id="samples-grid" class="examples-card-grid">
+              <!-- Example 1: Bank money debited -->
+              <button type="button" class="example-tile-btn sample-btn" data-sample-index="0">
+                <span class="tile-icon-box" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 21h18"></path>
+                    <path d="M3 10h18"></path>
+                    <path d="M5 6l7-3 7 3"></path>
+                    <path d="M4 10v11"></path>
+                    <path d="M20 10v11"></path>
+                    <path d="M8 14v3"></path>
+                    <path d="M12 14v3"></path>
+                    <path d="M16 14v3"></path>
+                  </svg>
+                </span>
+                <span class="tile-title">Bank money debited</span>
+                <span class="tile-desc">Rs 25,000 debited by UPI from SBI yesterday; no written complaint to the bank yet.</span>
+                <span class="sample-quote sr-only">"Mere SBI account se kal 25 hazaar rupaye UPI se kat gaye, maine abhi tak bank mein koi complaint nahi ki hai."</span>
+              </button>
+
+              <!-- Example 2: Refund on a purchase -->
+              <button type="button" class="example-tile-btn sample-btn" data-sample-index="1">
+                <span class="tile-icon-box" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                  </svg>
+                </span>
+                <span class="tile-title">Refund on a purchase</span>
+                <span class="tile-desc">Voltas AC bought for 62k — corrected to 65k — asking State Commission for 60 lakh.</span>
+                <span class="sample-quote sr-only">"Maine Voltas ka AC 62 hazaar... nahi nahi, 65 hazaar mein pichle mahine kharida tha, woh kharab nikla aur mujhe 60 lakh compensation ke liye State Commission jaana hai."</span>
+              </button>
+
+              <!-- Example 3: Rejected insurance claim -->
+              <button type="button" class="example-tile-btn sample-btn" data-sample-index="2">
+                <span class="tile-icon-box" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                  </svg>
+                </span>
+                <span class="tile-title">Rejected insurance claim</span>
+                <span class="tile-desc">Star Health Rs 5 lakh mediclaim rejected after written complaint sent 45 days ago.</span>
+                <span class="sample-quote sr-only">"Star Health rejected my mediclaim of 5 lakh rupees. I already sent a written complaint to the insurer 45 days ago and they rejected my representation. No court case is pending."</span>
+              </button>
+
+              <!-- Example 4: Old purchase -->
+              <button type="button" class="example-tile-btn sample-btn" data-sample-index="3">
+                <span class="tile-icon-box" aria-hidden="true">
+                  <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <polyline points="12 6 12 12 16 14"></polyline>
+                  </svg>
+                </span>
+                <span class="tile-title">Old purchase</span>
+                <span class="tile-desc">Samsung fridge bought three years ago for Rs 45,000; seller refusing refund.</span>
+                <span class="sample-quote sr-only">"Maine teen saal pehle Samsung ka fridge 45,000 mein kharida tha, tab se kharab pada hai aur company refund nahi de rahi."</span>
+              </button>
+            </div>
+          </section>
+        </div>
+
+        <!-- NARROW STICKY SIDEBAR -->
+        <aside class="sidebar-column" aria-label="Case Summary and Progress">
+          <!-- Sidebar Card 1: Your Case (Extracted Facts) -->
+          <section class="surface-card sidebar-card" id="facts-card" aria-labelledby="sidebar-case-heading">
+            <div class="sidebar-card-header">
+              <span id="sidebar-case-heading" class="eyebrow-label">YOUR CASE</span>
+              <button type="button" id="edit-by-voice-btn" class="text-action-link" title="Speak a correction">
+                Edit by voice
+              </button>
+            </div>
+
+            <div id="correction-banner" class="correction-notice" hidden></div>
+
+            <div id="facts-list" class="case-facts-table">
+              <p class="sidebar-empty-note">
+                Amounts, dates, opposite party, and prior complaint status will appear here as you speak.
+              </p>
+            </div>
+          </section>
+
+          <!-- Sidebar Card 2: Up Next Vertical Timeline -->
+          <section class="surface-card sidebar-card subtle-card" aria-labelledby="sidebar-upnext-heading">
+            <div class="sidebar-card-header">
+              <span id="sidebar-upnext-heading" class="eyebrow-label">UP NEXT</span>
+              <span id="timeline-step-caption" class="timeline-step-caption">Step 1 of 4</span>
+            </div>
+
+            <ol class="step-timeline" id="step-timeline">
+              <li class="timeline-item current" data-step="facts">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-content">
+                  <span class="timeline-title">Facts</span>
+                  <span class="timeline-meta">Amount, date &amp; party</span>
+                </div>
+              </li>
+              <li class="timeline-item" data-step="rules">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-content">
+                  <span class="timeline-title">Rules check</span>
+                  <span class="timeline-meta">Forum, first step &amp; limit</span>
+                </div>
+              </li>
+              <li class="timeline-item" data-step="confirm">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-content">
+                  <span class="timeline-title">Confirm</span>
+                  <span class="timeline-meta">Spoken read-back</span>
+                </div>
+              </li>
+              <li class="timeline-item" data-step="document">
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="timeline-content">
+                  <span class="timeline-title">Document</span>
+                  <span class="timeline-meta">English PDF &amp; print view</span>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <!-- Sidebar Card 3: Document Card -->
+          <section class="surface-card sidebar-card" id="next-step-card" aria-labelledby="sidebar-doc-heading">
+            <div class="sidebar-card-header">
+              <span id="sidebar-doc-heading" class="eyebrow-label">DOCUMENT</span>
+              <span id="doc-ready-chip" class="small-status-chip">Waiting</span>
+            </div>
+
+            <p id="doc-preview-summary" class="sidebar-empty-note">
+              Your tailored English filing packet (Step-1 grievance letter, Ombudsman draft, or Consumer Commission complaint + legal notice) becomes available once domain facts are captured.
+            </p>
+
+            <div id="doc-actions" class="doc-button-stack" hidden>
+              <button type="button" id="download-pdf-btn" class="btn-pill-indigo btn-full">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download PDF</span>
+              </button>
+              <button type="button" id="open-html-btn" class="btn-outline-sm btn-full">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                <span>Print / HTML view</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Sidebar Card 4: Quiet Help Row -->
+          <section class="surface-card sidebar-card" aria-labelledby="sidebar-help-heading">
+            <div class="sidebar-card-header">
+              <span id="sidebar-help-heading" class="eyebrow-label">HELP</span>
+            </div>
+            <div class="help-tiles-row">
+              <button type="button" class="help-tile" data-nav-target="workspace">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>How it works</span>
+              </button>
+              <button type="button" class="help-tile" data-nav-target="rules">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+                <span>Rules &amp; sources</span>
+              </button>
+              <a href="https://github.com/Rithwik-Ravi/shikayatsetu" target="_blank" rel="noopener noreferrer" class="help-tile">
+                <svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+                </svg>
+                <span>GitHub</span>
+              </a>
+            </div>
+
+            <div class="sidebar-reset-footer">
+              <button id="delete-all-btn" type="button" class="delete-everything-btn">
+                Delete everything
+              </button>
+              <p class="sidebar-privacy-note">
+                Stateless session: clearing removes all facts from your browser immediately.
+              </p>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 2: RULES AND SOURCES PAGE
+         ==================================================================== -->
+    <div id="view-rules" class="view-section" hidden role="region" aria-label="Rules and Official Sources">
+      <div class="editorial-header">
+        <span class="eyebrow-label">RULES AS DATA · ZERO LLM DECISIONS</span>
+        <h1 class="editorial-headline">
+          Every verdict names the <span class="serif-accent">rule</span> behind it.
+        </h1>
+        <p class="editorial-lead">
+          ShikayatSetu never asks a language model to decide your legal forum or deadline. All verdicts are computed by deterministic code evaluating <code>rules/rules.yaml</code> against primary statutory sources.
+        </p>
+      </div>
+
+      <section class="surface-card rules-table-card" aria-label="Statutory Rules Directory">
+        <div id="full-rules-directory" class="rules-directory-list">
+          <!-- Populated from /api/rules on load with fallback pre-rendered entries -->
+        </div>
+      </section>
+
+      <div class="view-bottom-cta">
+        <button type="button" class="btn-pill-indigo" data-nav-target="workspace">
+          Back to voice workspace
+        </button>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         VIEW 3: WHY WE BUILT THIS PAGE
+         ==================================================================== -->
+    <div id="view-why" class="view-section" hidden role="region" aria-label="Why We Built ShikayatSetu">
+      <!-- 1. The problem, plainly (3 short paragraphs, zero statistics) -->
+      <section class="editorial-section" aria-labelledby="why-problem-heading">
+        <span class="eyebrow-label">1 · THE PROBLEM, PLAINLY</span>
+        <h1 id="why-problem-heading" class="editorial-headline">
+          Right on the facts, lost on a <span class="serif-accent">technicality.</span>
+        </h1>
+        <div class="editorial-prose">
+          <p>
+            In India, people with valid banking, insurance, and consumer complaints routinely lose before the merits of their case are ever examined. They are turned away not because the bank, insurer, or seller was right, but because the complaint went to the wrong forum, skipped a mandatory written first step, or arrived after a statutory deadline.
+          </p>
+          <p>
+            The rules that govern pecuniary jurisdiction, waiting windows, and limitation periods are public, yet they live inside Gazette notifications, statutory clauses, and regulatory FAQs written for lawyers. For an ordinary citizen, it is not obvious that a Consumer Commission chooses jurisdiction from the consideration originally paid rather than the compensation claimed, or that approaching an Ombudsman requires a dated written representation to the company and a thirty-day wait first.
+          </p>
+          <p>
+            Most complainants only learn about these procedural bars when they receive a formal dismissal order months later — often after the clock to refile in the proper forum has already run out.
           </p>
         </div>
+      </section>
 
-        <div class="mic-stage">
-          <button id="mic-btn" type="button" class="mic-btn" aria-pressed="false" aria-label="Press to start speaking your complaint">
-            <span id="mic-icon" class="mic-icon" aria-hidden="true">🎙️</span>
-            <span id="mic-label" class="mic-label">Press to Speak</span>
-          </button>
-          <div class="tts-toggle-row">
-            <label class="tts-checkbox-label">
-              <input type="checkbox" id="tts-enabled" checked />
-              Speak replies aloud (TTS)
-            </label>
-          </div>
-        </div>
-      </div>
+      <!-- 2. In the news and in the courts (6 verified cards, zero statistics) -->
+      <section class="editorial-section" aria-labelledby="why-news-heading">
+        <span class="eyebrow-label">2 · IN THE NEWS AND IN THE COURTS</span>
+        <h2 id="why-news-heading" class="section-headline">
+          Real cases where threshold rules decided the outcome
+        </h2>
+        <p class="section-subcopy">
+          Every report below was verified directly against its primary publication or court reporting portal.
+        </p>
 
-      <div id="speech-unavailable-notice" class="browser-notice" hidden role="alert">
-        <strong>Microphone speech recognition is not supported in this browser (e.g. Firefox).</strong>
-        You can test the full voice pipeline immediately using the <em>"Try without a microphone"</em> sample buttons below or the fallback text input.
-      </div>
-
-      <!-- Live Transcript Display -->
-      <div class="transcript-box" aria-live="polite" aria-atomic="false">
-        <div class="transcript-header">
-          <span class="transcript-title">Live Spoken Transcript</span>
-          <span id="phase-pill" class="phase-pill">Phase: Intake</span>
-        </div>
-        <div id="transcript-log" class="transcript-log">
-          <p class="transcript-placeholder">Press the microphone button and speak your complaint in Hindi, English, or Hinglish — or click one of the sample buttons below.</p>
-        </div>
-      </div>
-
-      <!-- Try Without a Microphone Sample Utterance Buttons -->
-      <div class="samples-section">
-        <div class="samples-header">
-          <h2 id="voice-heading" class="samples-title">Try without a microphone (One-Click Demo Scenarios)</h2>
-          <span class="samples-hint">Sends realistic utterances through the exact deterministic extraction &amp; rules pipeline</span>
-        </div>
-        <div id="samples-grid" class="samples-grid">
-          <button type="button" class="sample-btn" data-sample-index="0">
-            <span class="sample-tag">1. Bank • No Prior Complaint</span>
-            <span class="sample-quote">"Mere SBI account se kal 25 hazaar rupaye UPI se kat gaye, maine abhi tak bank mein koi complaint nahi ki hai."</span>
-          </button>
-          <button type="button" class="sample-btn" data-sample-index="1">
-            <span class="sample-tag">2. Consumer • Self-Correction &amp; Wrong Forum</span>
-            <span class="sample-quote">"Maine Voltas ka AC 62 hazaar... nahi nahi, 65 hazaar mein pichle mahine kharida tha, woh kharab nikla aur mujhe 60 lakh compensation ke liye State Commission jaana hai."</span>
-          </button>
-          <button type="button" class="sample-btn" data-sample-index="2">
-            <span class="sample-tag">3. Insurance • Rejected &gt;30 Days Ago (Ready)</span>
-            <span class="sample-quote">"Star Health rejected my mediclaim of 5 lakh rupees. I already sent a written complaint to the insurer 45 days ago and they rejected my representation. No court case is pending."</span>
-          </button>
-          <button type="button" class="sample-btn" data-sample-index="3">
-            <span class="sample-tag">4. Consumer • Older Than 2 Years (Too Late)</span>
-            <span class="sample-quote">"Maine teen saal pehle Samsung ka fridge 45,000 mein kharida tha, tab se kharab pada hai aur company refund nahi de rahi."</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Labelled Fallback Text Input -->
-      <details class="fallback-details">
-        <summary class="fallback-summary">Keyboard fallback (if you cannot use a microphone right now)</summary>
-        <form id="fallback-form" class="fallback-form">
-          <label for="fallback-input" class="sr-only">Type complaint or answer</label>
-          <input
-            type="text"
-            id="fallback-input"
-            class="fallback-input"
-            placeholder="e.g. Haan, 40 din pehle complaint ki thi / nahi, 62 hazaar"
-          />
-          <button type="submit" id="fallback-submit" class="btn-primary">Send Utterance</button>
-        </form>
-      </details>
-    </section>
-
-    <!-- Three Pre-Flight Cards: Facts, Verdict, Next Step -->
-    <section class="cards-grid" aria-label="Pre-Flight Analysis Results">
-      <!-- Card 1: Extracted Facts -->
-      <article class="card" id="facts-card" aria-labelledby="facts-heading">
-        <div class="card-header">
-          <h2 id="facts-heading" class="card-title">1. Extracted Facts</h2>
-          <span class="card-subtitle">Deterministic slot parser + confidence</span>
-        </div>
-        <div class="card-body">
-          <div id="correction-banner" class="correction-banner" hidden></div>
-          <div id="facts-list" class="facts-list">
-            <p class="empty-card-msg">No facts extracted yet. Speak or pick a sample scenario above.</p>
-          </div>
-          <div class="voice-edit-hint">
-            💡 <strong>Edit by voice:</strong> Simply speak a correction at any time (e.g., <em>"nahi nahi, 62 hazaar"</em> or <em>"actually 45 days ago"</em>) — the last value always wins.
-          </div>
-        </div>
-      </article>
-
-      <!-- Card 2: Deterministic Verdict -->
-      <article class="card" id="verdict-card" aria-labelledby="verdict-heading">
-        <div class="card-header">
-          <h2 id="verdict-heading" class="card-title">2. Statutory Verdict</h2>
-          <span class="card-subtitle">100% Rule-Engine Decided (Zero LLM)</span>
-        </div>
-        <div class="card-body">
-          <div id="verdict-badge-container" class="verdict-badge-container">
-            <div id="verdict-badge" class="verdict-badge status-neutral">
-              <span class="verdict-icon" aria-hidden="true">⏳</span>
-              <span class="verdict-text">AWAITING INPUT</span>
+        <div class="news-cards-grid">
+          <article class="surface-card news-card">
+            <div class="news-meta-row">
+              <span class="news-outlet">ETV Bharat</span>
+              <span class="news-date tabular-nums">16 Nov 2026</span>
             </div>
-          </div>
+            <h3 class="news-phrase">Jurisdiction follows the consideration paid, not the claim demanded.</h3>
+            <p class="news-paraphrase">
+              When a private insurer argued that a widow's rejected life-insurance claim belonged in a higher forum outside the Raipur District Commission's authority, the commission ruled that pecuniary jurisdiction is determined strictly by the consideration (premium) paid rather than the policy payout sought.
+            </p>
+            <div class="news-footer-row">
+              <span class="verified-chip">Verified 2026-11-30</span>
+              <a href="https://www.etvbharat.com/en/state/one-day-two-verdicts-by-chhattisgarh-consumer-commission-that-raise-hopes-for-health-life-insurance-claimants-denied-by-insurers-enn26111604552" target="_blank" rel="noopener noreferrer" class="source-ext-link">
+                Read source
+              </a>
+            </div>
+          </article>
 
-          <div id="forum-box" class="forum-box" hidden>
-            <span class="forum-label">Right Forum:</span>
-            <strong id="forum-name" class="forum-name">—</strong>
-          </div>
+          <article class="surface-card news-card">
+            <div class="news-meta-row">
+              <span class="news-outlet">Bar &amp; Bench</span>
+              <span class="news-date tabular-nums">24 Oct 2026</span>
+            </div>
+            <h3 class="news-phrase">State Commission dismissed a complaint solely over pecuniary jurisdiction thresholds.</h3>
+            <p class="news-paraphrase">
+              The Jammu &amp; Kashmir and Ladakh High Court had to step in after the State Consumer Disputes Redressal Commission dismissed an insurance complainant's case at the threshold for lack of pecuniary jurisdiction without adjudicating the merits of the dispute.
+            </p>
+            <div class="news-footer-row">
+              <span class="verified-chip">Verified 2026-11-30</span>
+              <a href="https://www.barandbench.com/news/pre-2019-consumer-claims-above-50-lakh-maintainable-before-state-commission-jk-high-court" target="_blank" rel="noopener noreferrer" class="source-ext-link">
+                Read source
+              </a>
+            </div>
+          </article>
 
-          <div id="earliest-date-box" class="earliest-date-box" hidden>
-            <span class="earliest-label">Earliest Escalation Date:</span>
-            <strong id="earliest-date-val">—</strong>
-          </div>
+          <article class="surface-card news-card">
+            <div class="news-meta-row">
+              <span class="news-outlet">The Tribune (Pushpa Girimaji)</span>
+              <span class="news-date tabular-nums">25 Nov 2018</span>
+            </div>
+            <h3 class="news-phrase">Inflating compensation to reach a higher commission gets complaints dismissed.</h3>
+            <p class="news-paraphrase">
+              A consumer whose postpaid internet plan was abruptly disconnected without a refund tried to skip the District Forum by demanding an exaggerated compensation amount in the State Commission, resulting in dismissal of his complaint and an order to pay legal-aid costs that was upheld by the National Commission.
+            </p>
+            <div class="news-footer-row">
+              <span class="verified-chip">Verified 2026-11-30</span>
+              <a href="https://www.tribuneindia.com/news/archive/features/consumers-beware-687311" target="_blank" rel="noopener noreferrer" class="source-ext-link">
+                Read source
+              </a>
+            </div>
+          </article>
 
-          <div id="rules-list" class="rules-list">
-            <p class="empty-card-msg">Statutory rules from <code>rules/rules.yaml</code> will be cited here with verified source links.</p>
+          <article class="surface-card news-card">
+            <div class="news-meta-row">
+              <span class="news-outlet">Verdictum · Supreme Court</span>
+              <span class="news-date tabular-nums">21 Aug 2026</span>
+            </div>
+            <h3 class="news-phrase">Supreme Court examines forum rules tied strictly to consideration paid.</h3>
+            <p class="news-paraphrase">
+              The Supreme Court directed the Union Government to explain operational anomalies arising from the Consumer Protection Act provision that locks District, State, and National Commission jurisdiction to the value of consideration paid rather than the compensation claimed.
+            </p>
+            <div class="news-footer-row">
+              <span class="verified-chip">Verified 2026-11-30</span>
+              <a href="https://www.verdictum.in/supreme-court/centre-response-on-anomalies-in-consumer-fora-pecuniary-jurisdiction-2019-act-1620355" target="_blank" rel="noopener noreferrer" class="source-ext-link">
+                Read source
+              </a>
+            </div>
+          </article>
+
+          <article class="surface-card news-card">
+            <div class="news-meta-row">
+              <span class="news-outlet">Verdictum · Delhi High Court</span>
+              <span class="news-date tabular-nums">28 Nov 2025</span>
+            </div>
+            <h3 class="news-phrase">Delhi High Court rebukes mechanical rejection of banking ombudsman complaints.</h3>
+            <p class="news-paraphrase">
+              In Sarwar Raza v. Ombudsman, Reserve Bank of India, the Delhi High Court held that banking customer grievances over unauthorised transactions cannot be closed through perfunctory, automated rejection orders without reasoned scrutiny.
+            </p>
+            <div class="news-footer-row">
+              <span class="verified-chip">Verified 2026-11-30</span>
+              <a href="https://www.verdictum.in/court-updates/high-courts/delhi-high-court/sarwar-raza-v-ombudsman-reserve-bank-of-india-anr-2025dhc10520-1599393" target="_blank" rel="noopener noreferrer" class="source-ext-link">
+                Read source
+              </a>
+            </div>
+          </article>
+
+          <article class="surface-card news-card">
+            <div class="news-meta-row">
+              <span class="news-outlet">Reserve Bank of India · RB-IOS 2026</span>
+              <span class="news-date tabular-nums">01 Jul 2026</span>
+            </div>
+            <h3 class="news-phrase">Skipping the bank or missing the window makes complaints non-maintainable.</h3>
+            <p class="news-paraphrase">
+              Under the Reserve Bank - Integrated Ombudsman Scheme, 2026, a banking complaint is non-maintainable and rejected at the outset if the customer did not first submit a written grievance to the regulated entity and wait through the mandatory reply window, or if the customer escalates after the post-reply limitation window expires.
+            </p>
+            <div class="news-footer-row">
+              <span class="verified-chip">Verified 2026-11-30</span>
+              <a href="https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153" target="_blank" rel="noopener noreferrer" class="source-ext-link">
+                Read source
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. Our story (First person, signed Team Winnovators) -->
+      <section class="editorial-section" aria-labelledby="why-story-heading">
+        <span class="eyebrow-label">3 · OUR STORY</span>
+        <div class="surface-card founder-story-card">
+          <h2 id="why-story-heading" class="section-headline">
+            Why we built a pre-flight check instead of another legal chatbot
+          </h2>
+          <div class="editorial-prose">
+            <p>
+              When we began looking into how ordinary people in India pursue banking, insurance, and consumer complaints, we kept encountering the same painful outcome in court reports and consumer helpline cases. A person has a genuine grievance — money debited without authorisation, a health claim turned down after hospitalisation, or a faulty product that a seller refuses to replace — and files directly with the Ombudsman or a higher Consumer Commission expecting a fair hearing on the facts.
+            </p>
+            <p>
+              Instead, the case fails before the facts are ever read. In banking and insurance disputes, complaints are turned away at the threshold because the customer only called a helpline instead of sending a dated written complaint to the entity and waiting through the mandatory reply period. In consumer disputes, complaints are dismissed for lack of pecuniary jurisdiction because the complainant picked the State or National Commission based on the compensation they were claiming, not knowing that the law fixes the forum strictly by the amount originally paid as consideration.
+            </p>
+            <p>
+              By the time a rejection notice arrives, months have passed, hope has worn thin, and the statutory limitation window has often closed for good. We realised that the barrier is not a lack of rights, but the absence of a pre-flight check before filing.
+            </p>
+            <p>
+              When someone is stressed after losing money, they do not think in statutory clauses or formal English pleadings; they explain what happened out loud in Hindi, English, or Hinglish, correcting themselves as they remember dates and amounts. We built ShikayatSetu so anyone can simply speak their problem, let deterministic code verify the exact rule, forum, prerequisite step, and deadline, and walk away with the right English document ready to send.
+            </p>
+          </div>
+          <div class="founder-signature">
+            <strong>Team Winnovators</strong> · Rithwik &amp; Anuroop
           </div>
         </div>
-      </article>
+      </section>
 
-      <!-- Card 3: Next Step & Document Generation -->
-      <article class="card" id="next-step-card" aria-labelledby="next-heading">
-        <div class="card-header">
-          <h2 id="next-heading" class="card-title">3. Next Step &amp; Document</h2>
-          <span class="card-subtitle">Follow-up, Read-back &amp; PDF Filing Pack</span>
-        </div>
-        <div class="card-body">
-          <!-- Spoken Follow-up Question Box -->
-          <div id="question-box" class="question-box" hidden>
-            <div class="question-tag">Spoken Follow-Up Question (≤12 words)</div>
-            <p id="next-question-text" class="next-question-text"></p>
-            <div id="quick-answer-row" class="quick-answer-row">
-              <button type="button" id="quick-yes-btn" class="btn-outline">🗣️ Say "Haan / Yes"</button>
-              <button type="button" id="quick-no-btn" class="btn-outline">🗣️ Say "Nahi / No"</button>
-            </div>
-          </div>
-
-          <!-- High-Stakes Readback Confirmation Box -->
-          <div id="readback-box" class="readback-box" hidden>
-            <div class="readback-tag">🔊 High-Stakes Read-Back Confirmation</div>
-            <p id="readback-text" class="readback-text"></p>
-            <div class="readback-actions">
-              <button type="button" id="confirm-yes-btn" class="btn-success">✅ Haan, Confirm Details</button>
-            </div>
-          </div>
-
-          <!-- Action Steps List -->
-          <ul id="next-steps-list" class="next-steps-list">
-            <li class="empty-card-msg">Speak your complaint to see your next mandatory legal step and generate your document.</li>
-          </ul>
-
-          <!-- Document Download & Print Buttons -->
-          <div id="doc-actions" class="doc-actions" hidden>
-            <button type="button" id="download-pdf-btn" class="btn-primary btn-large">
-              📄 Download Pre-Flight PDF Document
-            </button>
-            <button type="button" id="open-html-btn" class="btn-secondary">
-              🖨️ Open Printable HTML View
+      <!-- 4. What ShikayatSetu does about it (Four lines, linking back to workspace) -->
+      <section class="editorial-section" aria-labelledby="why-what-heading">
+        <span class="eyebrow-label">4 · WHAT SHIKAYATSETU DOES ABOUT IT</span>
+        <div class="surface-card what-it-does-card">
+          <h2 id="why-what-heading" class="section-headline">Four deterministic steps before you file</h2>
+          <ol class="four-lines-list">
+            <li><strong>Listens in Hindi, English, or Hinglish</strong> and resolves mid-sentence self-corrections so the last stated amount or date always wins.</li>
+            <li><strong>Evaluates verified statutory rules in code</strong> to catch skipped Step-1 letters, thirty-day waiting windows, pecuniary jurisdiction mismatches, and expired deadlines.</li>
+            <li><strong>Asks one short spoken question per missing fact</strong> and reads back high-stakes amounts, dates, and party names aloud for confirmation.</li>
+            <li><strong>Generates the exact English document needed right now</strong> — either the Step-1 grievance letter with a thirty-day reminder, the Ombudsman draft, or the Consumer Commission complaint pack.</li>
+          </ol>
+          <div class="what-cta-row">
+            <button type="button" class="btn-pill-indigo" data-nav-target="workspace">
+              Open the voice workspace
             </button>
           </div>
         </div>
-      </article>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <footer class="app-footer">
-    <p>
-      <strong>Guidance, not legal advice.</strong> Browser speech recognition may send audio to your browser vendor; this server stores nothing.
-    </p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span><strong>Guidance, not legal advice.</strong> Browser speech recognition may send audio to your browser vendor; this server stores nothing.</span>
+      <span class="footer-team">Built by Team Winnovators (Rithwik, Anuroop) · MIT License</span>
+    </div>
   </footer>
 
   <script src="/voice.js"></script>
-  <script src="/app.js"></script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

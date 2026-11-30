@@ -140,10 +140,25 @@ async def serve_index() -> HTMLResponse:
     return HTMLResponse(content=index_path.read_text(encoding="utf-8"))
 
 
+@app.get("/fonts/{font_name}")
+async def serve_font_asset(font_name: str) -> Response:
+    """Serve self-hosted OFL WOFF2 font files from web/fonts/."""
+    fonts_dir = WEB_DIR / "fonts"
+    font_path = (fonts_dir / font_name).resolve()
+    if not str(font_path).startswith(str(fonts_dir.resolve())) or not font_path.exists():
+        raise HTTPException(status_code=404, detail="Font not found")
+    return Response(content=font_path.read_bytes(), media_type="font/woff2")
+
+
 @app.get("/{asset_name}")
 async def serve_web_asset(asset_name: str) -> Response:
-    """Serve static frontend assets (app.js, style.css, voice.js) without a build step."""
-    allowed = {"app.js": "application/javascript", "voice.js": "application/javascript", "style.css": "text/css"}
+    """Serve static frontend assets (app.js, style.css, tokens.css, voice.js) without a build step."""
+    allowed = {
+        "app.js": "application/javascript",
+        "voice.js": "application/javascript",
+        "style.css": "text/css",
+        "tokens.css": "text/css",
+    }
     if asset_name in allowed:
         asset_path = WEB_DIR / asset_name
         if asset_path.exists():
