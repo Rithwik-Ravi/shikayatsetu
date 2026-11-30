@@ -1,0 +1,13 @@
+.git
+.github
+.pytest_cache
+__pycache__
+*.pyc
+.env
+.env.local
+video/
+docs/
+tests/
+eval/
+Dockerfile
+docker-compose.yml

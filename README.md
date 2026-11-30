@@ -6,9 +6,10 @@
 ![Python 3.12](https://img.shields.io/badge/Python-3.12-2934B6)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.135.2-13653F)
 ![License: MIT](https://img.shields.io/badge/License-MIT-3E4459)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRithwik-Ravi%2Fshikayatsetu)
 
-> **Demo video:** `<ADD YOUTUBE LINK>`  
-> **Live link:** `<ADD LIVE LINK OR REMOVE>`  
+> **Demo video:** Reproducible 2:47 YC-style 1080p MP4 pipeline in [`video/`](video/README.md) (`bash video/build.sh --voice auto`) · Metadata & chapters in [`video/out/youtube.txt`](video/out/youtube.txt)  
+> **Cloud deploy:** One-click Vercel deployment configured via [`vercel.json`](vercel.json) (no API keys or environment variables required)  
 > **Team:** **Winnovators** — Rithwik, Anuroop
 
 ---
@@ -80,6 +81,8 @@ When someone is stressed after losing money, they do not think in statutory clau
 
 **No API keys and no `.env` file are needed.**
 
+### Option 1: Run Locally with Docker
+
 ```bash
 git clone https://github.com/Rithwik-Ravi/shikayatsetu.git
 cd shikayatsetu
@@ -87,6 +90,16 @@ docker compose up --build
 ```
 
 Open **[http://localhost:3000](http://localhost:3000)** and click any of the four **"Try an example"** cards (or press **"Start speaking"** in Chrome).
+
+### Option 2: Deploy on Vercel
+
+The repository includes [`vercel.json`](vercel.json) and [`.vercelignore`](.vercelignore), packaging the FastAPI backend (`app/`), verified statutory rules (`rules/rules.yaml`), and zero-build frontend (`web/` + self-hosted OFL WOFF2 fonts) into a single serverless Python deployment:
+
+1. Click **[Deploy with Vercel](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRithwik-Ravi%2Fshikayatsetu)** (or import `Rithwik-Ravi/shikayatsetu` in the Vercel dashboard — zero environment variables required), **or**
+2. Deploy from the terminal with the Vercel CLI:
+   ```bash
+   npx vercel --prod
+   ```
 
 ---
 
@@ -165,7 +178,7 @@ flowchart LR
         UI["Two-Column Workspace\n+ Rules & Why Pages"]
     end
 
-    subgraph Server["Single FastAPI Container (:3000, Stateless)"]
+    subgraph Server["Single FastAPI Container (:3000 / Vercel Serverless, Stateless)"]
         API["app/main.py\n(/api/turn, /api/document, /api/rules)"]
         Extract["app/extract.py\nDeterministic Parser"]
         Adapter["app/llm_adapter.py\nOptional Slot Fallback"]
@@ -193,6 +206,18 @@ flowchart LR
 | **Verdict Engine** | Pure Python evaluation (`app/engine.py`) of `rules/rules.yaml` | **None** (LLMs never make decisions) | Covered by 79 deterministic unit and boundary tests (`pytest`). |
 | **Documents** | Local `fpdf2` PDF + Printable HTML view (`app/docs.py`) | None required | Uses bracketed placeholders `[Your full name]` and sanitizes Unicode safely. |
 | **Typography & Assets** | Self-hosted OFL WOFF2 fonts (`web/fonts/`) + inline SVGs | None required | Zero runtime CDN or external network requests. |
+
+---
+
+## Automated YC-Style Demo Video Pipeline (`video/`)
+
+The [`video/`](video/README.md) folder contains a fully automated 9-beat video pipeline that captures the live running app at `3840x2160` (`deviceScaleFactor: 2`), downscales via Lanczos to `1920x1080` (`30 fps`, H.264 High, `-16 LUFS` EBU R128 audio), and outputs `video/out/shikayatsetu_demo.mp4`, word-timed bilingual captions (`video/out/shikayatsetu_demo.srt`), `1280x720` thumbnail (`video/out/thumbnail.png`), and YouTube metadata (`video/out/youtube.txt`):
+
+```bash
+bash video/build.sh --voice auto
+```
+
+To replace any narrator line (especially the founder story lines `line_07..line_10`) with your own voice, follow the numbered teleprompter script in [`video/RECORD_ME.md`](video/RECORD_ME.md), drop `line_NN.wav` into `video/voice/human/`, and re-run `bash video/build.sh --voice auto`.
 
 ---
 
