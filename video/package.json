@@ -4,6 +4,7 @@
   "private": true,
   "description": "Automated YC-style 1080p demo video pipeline for ShikayatSetu",
   "dependencies": {
+    "@fontsource/instrument-serif": "^5.3.0",
     "@fontsource/inter": "^5.1.0",
     "@fontsource/noto-sans-devanagari": "^5.1.0",
     "ffmpeg-static": "^5.2.0",

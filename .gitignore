@@ -26,6 +26,10 @@ video/raw/
 video/tmp/
 video/frames/
 video/contact_sheet/
+video/voice/candidates/*.mp3
+video/voice/candidates/*.wav
+video/voice/human/*.mp3
+video/voice/human/*.wav
 video/out/*.mp4
 video/out/*.webm
 video/out/*.wav

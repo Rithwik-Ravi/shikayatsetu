@@ -1,34 +1,47 @@
 TITLE:
-ShikayatSetu (शिकायत सेतु) — Voice-First Deterministic Complaint Pre-Flight for India (YC-Style Demo)
+ShikayatSetu (शिकायत सेतु) — Voice-First Deterministic Complaint Pre-Flight for India
 
 DESCRIPTION:
-In India, you can be completely right about an unauthorised bank debit, a rejected health insurance claim, or a defective purchase — and still lose your complaint because you filed in the wrong forum, skipped a mandatory Step-1 grievance letter, or missed a statutory limitation deadline.
+You can be completely right about a defective purchase, an unauthorised bank debit, or a rejected health insurance claim — and still lose your complaint. Not because of the facts, but because you went to the wrong forum, or skipped a mandatory Step-1 grievance letter.
 
 ShikayatSetu checks your complaint before you file it. You just talk in Hindi, English, or Hinglish.
 
-Non-negotiable principle: The AI never decides anything. Every verdict comes from pure deterministic Python code evaluating verified statutory rules in `rules/rules.yaml` (Consumer Protection Act 2019, 2021 Pecuniary Jurisdiction Rules, RBI Integrated Ombudsman Scheme, and Insurance Ombudsman Rules 2017). It handles mid-sentence Hinglish self-corrections ("62 hazaar... nahi nahi, 65 hazaar"), asks at most one short spoken follow-up question per missing fact, reads back high-stakes fields in words ("sixty-five thousand rupees"), and generates the ready-to-file PDF/HTML statutory document pack.
+Non-negotiable principle: The AI never decides anything. Every verdict comes from pure deterministic Python code evaluating verified statutory rules in `rules/rules.yaml` (Consumer Protection Act 2019, 2021 Pecuniary Jurisdiction Rules, Reserve Bank - Integrated Ombudsman Scheme 2026, and Insurance Ombudsman Rules 2017). It handles mid-sentence Hinglish self-corrections ("62 hazaar... nahi nahi, 65 hazaar"), asks one short spoken follow-up per missing fact, reads back high-stakes numbers and names in words before proceeding, and drafts the exact statutory PDF/HTML document you need today.
+
+Built by Team Winnovators (Rithwik & Anuroop) for the Scaler x Wispr Flow "Build for Bharat" Hackathon.
 
 Repository URL:
 https://github.com/Rithwik-Ravi/shikayatsetu
 
-Run locally in 60 seconds (no API keys and no .env file required):
+Run locally with one command (no API keys and no .env file required):
   git clone https://github.com/Rithwik-Ravi/shikayatsetu.git
   cd shikayatsetu
   docker compose up --build
   # Open http://localhost:3000
 
 CHAPTERS / TIMESTAMPS:
-00:00 Hook — Why Valid Complaints Fail in India
-00:09 Product Reveal — ShikayatSetu Voice Pre-Flight
-00:18 Case 1 (Bank UPI Debit) — BLOCKED under RBI-PRE-01 & Step-1 Grievance Letter
-00:50 Case 2 (Consumer AC Refund) — Hinglish Self-Correction, WRONG FORUM (CPA-JUR-01) & Spoken Read-Back
-01:32 Case 3 (Insurance Claim) — READY for the Insurance Ombudsman
-02:03 Trust & Proof — Rules as Data (`rules/rules.yaml`) & Held-Out Eval (14/15 Test, 29/30 Overall)
-02:15 One Command, No Keys — Offline Deterministic Local Mode
-02:27 Who It's For, Field Pilots (CSCs & Legal-Aid Clinics) & Call to Action
+00:00 Beat 1 — Cold-Open Hook: "Not on the facts. On the forum."
+00:10 Beat 2 — It Really Happens: Verified Court & Ombudsman Cases
+00:33 Beat 3 — Why We Built It: Our Story (Team Winnovators)
+00:58 Beat 4 — Product Reveal: ShikayatSetu Live at localhost:3000
+01:07 Beat 5 — Demo A (Consumer Refund): Hinglish Self-Correction, WRONG FORUM (CPA-JUR-01) & Spoken Read-Back
+01:47 Beat 6 — Demo B (Bank UPI Debit): BLOCKED under RBI-PRE-01 & Step-1 Grievance Letter
+02:09 Beat 7 — Demo C (Insurance Claim): READY TO FILE with the Insurance Ombudsman
+02:24 Beat 8 — Why You Can Trust It: Open Rules, 14/15 Held-Out Eval & Offline Local Mode
+02:39 Beat 9 — Close & GitHub Repository
+
+SOURCES SHOWN IN VIDEO (verified in docs/NEWS.md):
+1. ETV Bharat (2026-11-16) — "Pecuniary Jurisdiction Fixed by Consideration Paid, Not Sum Claimed"
+   https://www.etvbharat.com/en/state/one-day-two-verdicts-by-chhattisgarh-consumer-commission-that-raise-hopes-for-health-life-insurance-claimants-denied-by-insurers-enn26111604552
+2. Bar & Bench (2026-10-24) — "State Commission Dismissed Complaint at the Threshold Over Pecuniary Jurisdiction"
+   https://www.barandbench.com/news/pre-2019-consumer-claims-above-50-lakh-maintainable-before-state-commission-jk-high-court
+3. The Tribune / Pushpa Girimaji (2018-11-25) — "Inflated Compensation Claim Dismissed for Bypassing the District Forum"
+   https://www.tribuneindia.com/news/archive/features/consumers-beware-687311
+4. Reserve Bank of India (2026-07-01) — "Reserve Bank - Integrated Ombudsman Scheme, 2026 (RB-IOS 2026 Official FAQ)"
+   https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153
 
 DISCLAIMER:
-Guidance only, not legal advice. Synthetic voice input is used in this recording for repeatable demonstration; live microphone speech recognition works directly in Chrome.
+Guidance only, not legal advice. Synthetic voice input is used in this recording for a repeatable demonstration; live microphone speech recognition works directly in Chrome.
 
 TAGS:
-ShikayatSetu, Voice AI India, Hinglish NLP, Consumer Protection Act 2019, RBI Ombudsman, Insurance Ombudsman, FastAPI, Deterministic Rules Engine, LegalTech India, Common Service Centres, Scaler Wispr Flow Hackathon
+ShikayatSetu, Voice AI India, Hinglish NLP, Consumer Protection Act 2019, RBI Integrated Ombudsman Scheme 2026, Insurance Ombudsman, FastAPI, Deterministic Rules Engine, LegalTech India, Team Winnovators, Scaler Wispr Flow Hackathon

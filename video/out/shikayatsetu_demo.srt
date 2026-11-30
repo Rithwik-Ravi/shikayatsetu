@@ -1,86 +1,162 @@
 1
-00:00:00,350 --> 00:00:09,087
-In India, you can be completely right, and still lose your
-complaint — because you filed in the wrong place, or skipped one step.
+00:00:00,450 --> 00:00:03,168
+You can be completely right, and still lose.
 
 2
-00:00:09,835 --> 00:00:17,471
-ShikayatSetu checks your complaint
-before you file it. You just talk.
+00:00:03,711 --> 00:00:05,494
+Not because of the facts.
 
 3
-00:00:18,218 --> 00:00:24,704
-First, a bank case. Money was debited.
-The user never complained to the bank.
+00:00:05,494 --> 00:00:09,284
+Because you went to the wrong
+place, or skipped one step.
 
 4
-00:00:25,254 --> 00:00:32,884
-User (Hinglish): "Mere SBI account se kal 25 hazaar rupaye UPI
-se kat gaye, maine abhi tak bank mein koi complaint nahi ki hai."
+00:00:09,987 --> 00:00:15,698
+Across India, State Consumer Commissions dismiss
+valid complaints over pecuniary jurisdiction.
 
 5
-00:00:33,434 --> 00:00:41,693
-App Verdict (RBI-PRE-01): BLOCKED — Send Step-1
-written grievance letter to the bank first.
+00:00:16,241 --> 00:00:18,734
+People pick a higher forum by what they claim,
 
 6
-00:00:42,243 --> 00:00:49,655
-A chatbot would let them file. ShikayatSetu blocks
-it, cites the rule, and drafts the first letter instead.
+00:00:18,734 --> 00:00:21,443
+when the law fixes it strictly by what they paid.
 
 7
-00:00:50,403 --> 00:00:57,973
-Now a messy, real sentence. He corrects himself
-mid-sentence, and wants the State Commission for sixty lakh.
+00:00:21,986 --> 00:00:26,665
+And banking complaints get closed because
+the customer hadn't written to the bank first.
 
 8
-00:00:58,523 --> 00:01:09,644
-User: "Maine Voltas ka AC 62 hazaar... nahi nahi, 65 hazaar mein
-pichle mahine kharida... 60 lakh ke liye State Commission jaana hai."
+00:00:27,208 --> 00:00:32,932
+The rules are public, but written for lawyers.
+People find out after they're rejected.
 
 9
-00:01:10,194 --> 00:01:20,601
-But the forum depends on what he paid, not what he claims. ShikayatSetu
-catches it, asks one question, reads the amount back, and exports the draft.
+00:00:33,651 --> 00:00:36,239
+When Anuroop and I studied bank debits,
 
 10
-00:01:21,151 --> 00:01:30,093
-App Read-Back: "Kripya mukhya jaankari confirm karein —
-Amount: sixty-five thousand rupees; Party: Voltas Limited."
+00:00:36,239 --> 00:00:40,551
+rejected mediclaims, and faulty
+purchases, we saw the same trap.
 
 11
-00:01:30,643 --> 00:01:31,519
-User Confirmation: "Haan!"
+00:00:41,094 --> 00:00:44,762
+People had real proof. Yet they lost over the forum,
 
 12
-00:01:32,267 --> 00:01:34,867
-And when everything is in order, it says so.
+00:00:44,762 --> 00:00:47,725
+a skipped thirty-day step, or a deadline.
 
 13
-00:01:35,417 --> 00:01:48,012
-User: "Star Health rejected my mediclaim of 5 lakh
-rupees. I already sent a written complaint 45 days ago..."
+00:00:48,268 --> 00:00:53,366
+Each rejection cost months of waiting, and
+often the entire claim when time ran out.
 
 14
-00:01:48,562 --> 00:01:55,566
-App Verdict: READY TO FILE — Insurance
-Ombudsman (confirming five lakh rupees).
+00:00:53,909 --> 00:00:57,602
+When you've lost money, speaking in
+your own language should be enough.
 
 15
-00:01:56,116 --> 00:02:02,784
-Here, a rejected health claim,
-ready for the Insurance Ombudsman.
+00:00:58,321 --> 00:01:00,043
+So we built ShikayatSetu.
 
 16
-00:02:03,532 --> 00:02:14,924
-The AI never decides. Every verdict comes from a rules file with its
-source, and every case is tested: 14 of 15 correct on held-out test cases.
+00:01:00,522 --> 00:01:06,309
+You talk, in Hindi, English, or
+Hinglish. It checks the rules first.
 
 17
-00:02:15,672 --> 00:02:26,174
-One command. No keys. It even runs offline.
+00:01:06,980 --> 00:01:09,514
+A messy sentence. He corrects himself,
 
 18
-00:02:26,922 --> 00:02:36,454
-Built for people who talk before they type. We start with Common
-Service Centres and legal-aid clinics. Try it: the link is below.
+00:01:09,514 --> 00:01:13,315
+and wants the State Commission
+because the claim is big.
+
+19
+00:01:13,762 --> 00:01:25,644
+"Maine Voltas ka AC 62 hazaar... nahi nahi, 65 hazaar mein pichle mahine kharida tha..."
+[Bought a Voltas AC for 62k — no, 65k last month; claiming 60 lakh in State Commission]
+
+20
+00:01:26,123 --> 00:01:30,531
+Sixty-two thousand is struck
+through. Sixty-five thousand is kept.
+
+21
+00:01:31,010 --> 00:01:35,190
+The forum depends on what he
+paid. ShikayatSetu catches it,
+
+22
+00:01:35,190 --> 00:01:38,449
+asks one question, and reads the amount back.
+
+23
+00:01:38,896 --> 00:01:46,344
+"Kripya mukhya jaankari confirm karein — Amount: sixty-five thousand rupees; Party: Voltas Limited."
+[App Read-Back: Please confirm key details — Amount: sixty-five thousand rupees; Party: Voltas Limited]
+
+24
+00:01:46,983 --> 00:01:50,671
+A bank case. Money was debited by UPI.
+
+25
+00:01:51,118 --> 00:01:59,299
+"Mere SBI account se kal 25 hazaar rupaye UPI se kat gaye, abhi tak bank mein complaint nahi ki."
+[Rs 25,000 debited via UPI from SBI yesterday; no written complaint to the bank yet]
+
+26
+00:01:59,778 --> 00:02:04,166
+He never wrote to the bank.
+Most tools would let him file.
+
+27
+00:02:04,166 --> 00:02:08,327
+This stops him, says why, and drafts the first letter.
+
+28
+00:02:08,998 --> 00:02:11,635
+And when everything is in order, it says so.
+
+29
+00:02:12,082 --> 00:02:16,489
+"Star Health rejected my mediclaim of 5 lakh rupees,
+
+30
+00:02:16,489 --> 00:02:19,624
+45 days after my written complaint."
+
+31
+00:02:20,071 --> 00:02:23,831
+Ready for the Insurance Ombudsman,
+with the complete filing packet.
+
+32
+00:02:24,502 --> 00:02:30,146
+The AI never decides. Every verdict
+comes from a rules file with its source.
+
+33
+00:02:30,657 --> 00:02:35,768
+It's tested: 14 of 15 exact matches on
+our team-authored held-out evaluation cases.
+
+34
+00:02:36,279 --> 00:02:38,893
+And it runs with one command and no keys.
+
+35
+00:02:39,564 --> 00:02:43,462
+We want to start with Common
+Service Centres and legal-aid clinics.
+
+36
+00:02:43,973 --> 00:02:46,624
+Try it. The link is below.
