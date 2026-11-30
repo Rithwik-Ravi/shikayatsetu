@@ -16,6 +16,7 @@ from app.config import (
     CPA_STATE_MAX,
     OMBUDSMAN_LIMITATION_YEARS,
     OMBUDSMAN_WAIT_DAYS,
+    RBI_LIMITATION_DAYS,
     RULES_BY_ID,
     get_insurance_ceiling,
 )
@@ -238,12 +239,12 @@ def _evaluate_bank(state: ComplaintState, today: date) -> Verdict:
             earliest_filing_date=earliest_date,
         )
 
-    # Check limitation period (RBI-LIM-01):
-    # 1 year from reply, or 1 year and 30 days from complaint if no reply
+    # Check limitation period under RB-IOS, 2026 (RBI-LIM-01):
+    # 90 days from the Regulated Entity's last communication/reply, or 90 days after the 30-day reply window expires (120 days from complaint if no reply)
     if state.reply_status == "none":
-        deadline = add_years(comp_date, OMBUDSMAN_LIMITATION_YEARS) + timedelta(days=OMBUDSMAN_WAIT_DAYS)
+        deadline = comp_date + timedelta(days=OMBUDSMAN_WAIT_DAYS + RBI_LIMITATION_DAYS)
     else:
-        deadline = add_years(comp_date, OMBUDSMAN_LIMITATION_YEARS)
+        deadline = comp_date + timedelta(days=RBI_LIMITATION_DAYS)
 
     if today > deadline:
         return Verdict(
@@ -252,13 +253,13 @@ def _evaluate_bank(state: ComplaintState, today: date) -> Verdict:
             reasons=[
                 get_rule_reason(
                     "RBI-LIM-01",
-                    f"Filing deadline expired on {deadline.isoformat()} based on complaint/reply date {comp_date.isoformat()}",
+                    f"RB-IOS 2026 90-day filing window expired on {deadline.isoformat()} based on complaint/reply date {comp_date.isoformat()}",
                 )
             ],
             missing=[],
             next=[
-                "The RBI Ombudsman limitation window has expired.",
-                "Consider consulting a legal aid clinic or filing before a Consumer Commission if within the 2-year Consumer Protection Act limitation period.",
+                "The 90-day RBI Ombudsman escalation window under RB-IOS, 2026 has expired.",
+                "Consider consulting a legal-aid clinic or filing before a Consumer Commission if you are still within the 2-year Consumer Protection Act limitation period.",
             ],
         )
 

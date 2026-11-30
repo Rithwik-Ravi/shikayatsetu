@@ -70,45 +70,46 @@ def test_bank_unsatisfactory_reply_within_30_days_is_ready() -> None:
     assert verdict.forum == "RBI Ombudsman"
 
 
-def test_bank_limitation_boundary_1_year_and_1_year_30_days() -> None:
-    # Unsatisfactory reply exactly 1 year ago (2025-11-29) -> READY
-    s_exact_1y = ComplaintState(
+def test_bank_limitation_boundary_rbios_2026_90_days_and_120_days() -> None:
+    # Under RB-IOS 2026 (Q16 & Q17): 90 days from entity reply, or 90 days after 30-day window (120 days) if no reply.
+    # Unsatisfactory reply exactly 90 days ago (2026-08-31 to 2026-11-29 is 90 days) -> READY
+    s_exact_90d = ComplaintState(
         domain="bank",
         amount_paid=50000.0,
         prior_complaint=True,
-        prior_complaint_date="2025-11-29",
+        prior_complaint_date="2026-08-31",
         reply_status="unsatisfactory",
     )
-    assert evaluate_state(s_exact_1y, today_str=TODAY).status == "READY"
+    assert evaluate_state(s_exact_90d, today_str=TODAY).status == "READY"
 
-    # Unsatisfactory reply 1 year + 1 day ago (2025-11-28) -> TOO_LATE
-    s_late_1y = ComplaintState(
+    # Unsatisfactory reply 91 days ago (2026-08-30 to 2026-11-29 is 91 days) -> TOO_LATE
+    s_late_91d = ComplaintState(
         domain="bank",
         amount_paid=50000.0,
         prior_complaint=True,
-        prior_complaint_date="2025-11-28",
+        prior_complaint_date="2026-08-30",
         reply_status="unsatisfactory",
     )
-    v_late = evaluate_state(s_late_1y, today_str=TODAY)
+    v_late = evaluate_state(s_late_91d, today_str=TODAY)
     assert v_late.status == "TOO_LATE"
     assert any(r.rule_id == "RBI-LIM-01" for r in v_late.reasons)
 
-    # No reply: 1 year + 30 days boundary (2025-10-30 + 1y + 30d == 2026-11-29) -> READY
+    # No reply: 30 + 90 = 120 days boundary (2026-08-01 + 120d == 2026-11-29) -> READY
     s_no_reply_ok = ComplaintState(
         domain="bank",
         amount_paid=50000.0,
         prior_complaint=True,
-        prior_complaint_date="2025-10-30",
+        prior_complaint_date="2026-08-01",
         reply_status="none",
     )
     assert evaluate_state(s_no_reply_ok, today_str=TODAY).status == "READY"
 
-    # No reply: 1 year + 31 days ago (2025-10-29) -> TOO_LATE
+    # No reply: 121 days ago (2026-07-31 to 2026-11-29 is 121 days) -> TOO_LATE
     s_no_reply_late = ComplaintState(
         domain="bank",
         amount_paid=50000.0,
         prior_complaint=True,
-        prior_complaint_date="2025-10-29",
+        prior_complaint_date="2026-07-31",
         reply_status="none",
     )
     assert evaluate_state(s_no_reply_late, today_str=TODAY).status == "TOO_LATE"

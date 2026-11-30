@@ -19,7 +19,8 @@ CPA_STATE_MAX = 20_000_000            # Rs 2,00,00,000 (2 crore)
 CPA_LIMITATION_YEARS = 2              # 2 years from cause of action
 
 OMBUDSMAN_WAIT_DAYS = 30              # 30 days wait after Step-1 written complaint
-OMBUDSMAN_LIMITATION_YEARS = 1        # 1 year from reply (or 1 year + 30 days if no reply)
+RBI_LIMITATION_DAYS = 90              # RB-IOS, 2026 (Q16 & Q17): 90 days from reply or from 30-day timeline expiry (120 days if no reply)
+OMBUDSMAN_LIMITATION_YEARS = 1        # Insurance Ombudsman Rules, 2017 (Rule 14): 1 year from reply (or 1 year + 30 days if no reply)
 
 # Verified on https://www.cioins.co.in/Faqs (Q9 & Q11): Rs 50 lakh ceiling
 # (Originally Rs 30 lakh under unamended Rule 17(3) of Insurance Ombudsman Rules, 2017)

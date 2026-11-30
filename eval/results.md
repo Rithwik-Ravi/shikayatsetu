@@ -21,7 +21,7 @@
 | `DEV-05` | `dev` | Multi-turn bank escalation after 40 days with no reply | `READY` | `READY` | RBI Ombudsman | RBI Ombudsman | **PASS** |
 | `DEV-06` | `dev` | Bank complaint filed only 15 days ago with no reply yet | `BLOCKED` | `BLOCKED` | RBI Ombudsman | RBI Ombudsman | **PASS** |
 | `DEV-07` | `dev` | Bank complaint where court case is already pending | `BLOCKED` | `BLOCKED` | RBI Ombudsman | RBI Ombudsman | **PASS** |
-| `DEV-08` | `dev` | Bank complaint older than 1 year after rejection | `TOO_LATE` | `TOO_LATE` | RBI Ombudsman | RBI Ombudsman | **PASS** |
+| `DEV-08` | `dev` | Bank complaint rejected 6 months ago (beyond RB-IOS 2026 90-day escalation window) | `TOO_LATE` | `TOO_LATE` | RBI Ombudsman | RBI Ombudsman | **PASS** |
 | `DEV-09` | `dev` | Insurance claim with no prior complaint to insurer | `BLOCKED` | `BLOCKED` | Insurer Grievance Redressal Officer (Step-1 Mandatory before Insurance Ombudsman) | Insurer Grievance Redressal Officer (Step-1 Mandatory before Insurance Ombudsman) | **PASS** |
 | `DEV-10` | `dev` | Insurance claim exceeding Ombudsman ceiling (65 lakh -> State Commission) | `WRONG_FORUM` | `WRONG_FORUM` | State Commission | State Commission | **PASS** |
 | `DEV-11` | `dev` | Multi-turn consumer laptop purchase in March with self-correction via matlab | `READY` | `READY` | District Commission | District Commission | **PASS** |

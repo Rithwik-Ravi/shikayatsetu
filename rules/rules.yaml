@@ -15,24 +15,24 @@ rules:
 
   - id: RBI-PRE-01
     domain: bank
-    text: "Under the Reserve Bank - Integrated Ombudsman Scheme (RB-IOS), a customer must first make a written complaint to the Regulated Entity (bank/NBFC/payment issuer) and wait 30 days for a reply, or receive an unsatisfactory reply/rejection, before escalating to the RBI Ombudsman."
-    source_url: "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=52549"
+    text: "Under the Reserve Bank - Integrated Ombudsman Scheme, 2026 (RB-IOS, 2026, Q16 & Q17), a customer must first make a written complaint to the concerned Regulated Entity (with proof of complaint) and wait 30 days (or the timeline specified by RBI, NPCI, or Card Network guidelines, whichever is higher) before escalating to the RBI Ombudsman, unless a reply is received earlier and the complainant is dissatisfied."
+    source_url: "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153"
     verified: true
-    verified_on: "2026-11-29"
+    verified_on: "2026-11-30"
 
   - id: RBI-LIM-01
     domain: bank
-    text: "Under the Reserve Bank - Integrated Ombudsman Scheme, 2021, a complaint to the RBI Ombudsman must be filed within 1 year of receiving the Regulated Entity's reply, or within 1 year and 30 days from the date of the written complaint if no reply was received (Note: RBI's updated RB-IOS, 2026 FAQ effective July 1, 2026 further tightens post-July 2026 filings to 90 days from timeline expiry/last communication)."
-    source_url: "https://rbidocs.rbi.org.in/rdocs/Content/PDFs/RBIOS2021_121121.pdf"
+    text: "Under the Reserve Bank - Integrated Ombudsman Scheme, 2026 (RB-IOS, 2026, Q16 & Q17, effective July 1, 2026), a complaint must be filed with the RBI Ombudsman within 90 days from the date of the last communication from the Regulated Entity, or within 90 days from the expiry of the 30-day reply window (120 days from the complaint date if no reply is received), whichever is later; and the initial complaint to the Regulated Entity must be within the Limitation Act, 1963 period."
+    source_url: "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/RBIOS01072026.pdf"
     verified: true
-    verified_on: "2026-11-29"
+    verified_on: "2026-11-30"
 
   - id: RBI-COURT-01
     domain: bank
-    text: "Under the Reserve Bank - Integrated Ombudsman Scheme, a complaint is not maintainable before the RBI Ombudsman if the same grievance is pending before, or has already been settled or dealt with on merits by, any Court, Tribunal, Arbitrator, or other judicial/quasi-judicial forum."
-    source_url: "https://www.rbi.org.in/commonperson/English/Scripts/FAQs.aspx?Id=3407"
+    text: "Under the Reserve Bank - Integrated Ombudsman Scheme, 2026 (RB-IOS, 2026, Clause 10 / Q16), a complaint is not maintainable before the RBI Ombudsman if the same grievance is pending before, or settled or dealt with on merits by, any Court, Tribunal, Arbitrator, or other judicial/quasi-judicial forum, or by the Office of the RBI Ombudsman (criminal proceedings or police investigations are not treated as the same grievance for this purpose)."
+    source_url: "https://www.rbi.org.in/Scripts/FAQView.aspx?Id=153"
     verified: true
-    verified_on: "2026-11-29"
+    verified_on: "2026-11-30"
 
   - id: INS-PRE-01
     domain: insurance
