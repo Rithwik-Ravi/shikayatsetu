@@ -8,8 +8,8 @@
 ![License: MIT](https://img.shields.io/badge/License-MIT-3E4459)
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FRithwik-Ravi%2Fshikayatsetu)
 
+> **Live app (Vercel):** **[https://shikayatsetu.vercel.app](https://shikayatsetu.vercel.app)**  
 > **Demo video:** Reproducible 2:47 YC-style 1080p MP4 pipeline in [`video/`](video/README.md) (`bash video/build.sh --voice auto`) · Metadata & chapters in [`video/out/youtube.txt`](video/out/youtube.txt)  
-> **Cloud deploy:** One-click Vercel deployment configured via [`vercel.json`](vercel.json) (no API keys or environment variables required)  
 > **Team:** **Winnovators** — Rithwik, Anuroop
 
 ---
@@ -91,7 +91,9 @@ docker compose up --build
 
 Open **[http://localhost:3000](http://localhost:3000)** and click any of the four **"Try an example"** cards (or press **"Start speaking"** in Chrome).
 
-### Option 2: Deploy on Vercel
+### Option 2: Try Live on Vercel (or Deploy Your Own Fork)
+
+- **Live Production Deployment:** **[https://shikayatsetu.vercel.app](https://shikayatsetu.vercel.app)**
 
 The repository includes [`vercel.json`](vercel.json) and [`.vercelignore`](.vercelignore), packaging the FastAPI backend (`app/`), verified statutory rules (`rules/rules.yaml`), and zero-build frontend (`web/` + self-hosted OFL WOFF2 fonts) into a single serverless Python deployment:
 

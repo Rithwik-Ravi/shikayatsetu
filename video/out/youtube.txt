@@ -10,6 +10,9 @@ Non-negotiable principle: The AI never decides anything. Every verdict comes fro
 
 Built by Team Winnovators (Rithwik & Anuroop) for the Scaler x Wispr Flow "Build for Bharat" Hackathon.
 
+Live App (Vercel):
+https://shikayatsetu.vercel.app
+
 Repository URL:
 https://github.com/Rithwik-Ravi/shikayatsetu
 
